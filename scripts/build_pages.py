@@ -111,9 +111,96 @@ def build(markdown, metadata, added):
     return projects
 
 
+SITE = "https://mjyanna.github.io/legal-ai-data/"
+TITLE = "Legal AI Data | 法律 AI 数据集与评测基准 · Legal AI Datasets & Benchmarks"
+DESCRIPTION = ("按任务、语言和年份查找法律智能体评测、法律推理与检索基准、训练数据和法律资源。"
+               "查看中文、英文及多语言项目的数据样例、论文、代码与许可。")
+LABELS = ["智能体评测", "法律评测", "训练数据", "资源与技能"]
+
+
+def seo_tags(projects):
+    items = []
+    for i, project in enumerate(projects, 1):
+        item = {"@type": "ListItem", "position": i, "name": project["name"],
+                "description": project["tasks"]}
+        if project["links"]:
+            item["url"] = project["links"][0][0]
+        items.append(item)
+    schema = {
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "url": SITE, "name": TITLE, "inLanguage": "zh-CN",
+        "description": DESCRIPTION, "image": SITE + "share.png",
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
+                       "itemListElement": items},
+    }
+    # Keep README text from terminating the JSON-LD script element.
+    payload = json.dumps(schema, ensure_ascii=False, indent=2).replace("<", r"\u003c")
+    title = html.escape(TITLE)
+    return f"""<title>{title}</title>
+<link rel="canonical" href="{SITE}">
+<meta name="description" content="{html.escape(DESCRIPTION)}">
+<meta name="keywords" content="Legal AI Data,legal-ai-data,Legal AI Benchmarks,Legal Agent Benchmarks,Legal Datasets,法律人工智能,法律评测,法律数据集,法律智能体">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Legal AI Data">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{html.escape(DESCRIPTION)}">
+<meta property="og:url" content="{SITE}">
+<meta property="og:image" content="{SITE}share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Legal AI Data 法律人工智能数据与评测资源库">
+<script type="application/ld+json">
+{payload}
+</script>"""
+
+
+def static_row(project):
+    p = {k: html.escape(v) for k, v in project.items() if isinstance(v, str)}
+    record = project["history"]
+    year = html.escape(record["date"][:4] or record.get("status") or "—")
+    links = "　".join(f'<a href="{html.escape(url)}">{html.escape(label)}</a>'
+                     for url, label in project["links"])
+    category = LABELS[project["category"] - 1]
+    paper = f'<p>{p["paper"]}</p>' if p["paper"] != "-" else ""
+    return f"""<details>
+<summary class="card">
+<span class="name">{p['name']}</span><span class="when">{year}</span>
+<span class="desc">{p['tasks']}</span><span class="tag">{category}</span>
+<span class="lang">{p['region']}</span><span>＋</span>
+</summary>
+<article>{paper}<p>{links}</p><p>{p['size']}</p><p>许可　{p['license']}</p>
+{project['body'].strip()}
+</article>
+</details>"""
+
+
+def build_index(projects):
+    docs = ROOT / "docs"
+    path = docs / "index.html"
+    page = path.read_text()
+    ordered = sorted(projects, key=lambda p: p["history"]["date"], reverse=True)
+    rows = "\n".join(static_row(p) for p in ordered)
+    for section, content in [("SEO", seo_tags(ordered)), ("catalog", rows)]:
+        start, end = f"<!-- {section}:start -->", f"<!-- {section}:end -->"
+        before, rest = page.split(start)
+        _, after = rest.split(end)
+        page = before + start + "\n" + content + "\n" + end + after
+    page = re.sub(r'<span id="project-total">\d*</span>',
+                  f'<span id="project-total">{len(projects)}</span>', page)
+    path.write_text(page)
+    # Project details open in dialogs, so only the catalog has a standalone URL.
+    (docs / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{SITE}</loc></url>
+</urlset>
+""")
+
+
 if __name__ == "__main__":
     metadata = json.loads((ROOT / "scripts/pages_metadata.json").read_text())
     projects = build((ROOT / "README.md").read_text(), metadata, additions())
+    build_index(projects)
     output = json.dumps(projects, ensure_ascii=False, indent=2)
     (ROOT / "docs/projects.js").write_text("const projects = " + output + ";\n")
     print(f"Generated {len(projects)} projects")
