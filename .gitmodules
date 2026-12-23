@@ -1,41 +1,41 @@
 [submodule "legal_agent_benchmarks/DLawBench"]
 	path = legal_agent_benchmarks/DLawBench
 	url = https://github.com/SKYLENAGE-AI/DLawBench.git
-[submodule "reference/JuDGE"]
-	path = reference/JuDGE
+[submodule "legal_benchmarks/JuDGE"]
+	path = legal_benchmarks/JuDGE
 	url = https://github.com/oneal2000/JuDGE.git
-[submodule "reference/LawBench"]
-	path = reference/LawBench
+[submodule "legal_benchmarks/LawBench"]
+	path = legal_benchmarks/LawBench
 	url = https://github.com/open-compass/LawBench.git
-[submodule "reference/LawInstruct"]
-	path = reference/LawInstruct
+[submodule "legal_training_datasets/LawInstruct"]
+	path = legal_training_datasets/LawInstruct
 	url = https://github.com/JoelNiklaus/LawInstruct.git
-[submodule "reference/LexEval"]
-	path = reference/LexEval
+[submodule "legal_benchmarks/LexEval"]
+	path = legal_benchmarks/LexEval
 	url = https://github.com/CSHaitao/LexEval.git
-[submodule "reference/PLawBench"]
-	path = reference/PLawBench
+[submodule "legal_benchmarks/PLawBench"]
+	path = legal_benchmarks/PLawBench
 	url = https://github.com/SKYLENAGE-AI/PLawbench.git
-[submodule "reference/UCL-bench"]
-	path = reference/UCL-bench
+[submodule "legal_benchmarks/UCL-bench"]
+	path = legal_benchmarks/UCL-bench
 	url = https://github.com/wittenberg11/UCL-bench.git
-[submodule "reference/legalbench"]
-	path = reference/legalbench
+[submodule "legal_benchmarks/legalbench"]
+	path = legal_benchmarks/legalbench
 	url = https://github.com/HazyResearch/legalbench.git
-[submodule "reference/LAiW"]
-	path = reference/LAiW
+[submodule "legal_benchmarks/LAiW"]
+	path = legal_benchmarks/LAiW
 	url = https://github.com/Dai-shen/LAiW.git
 [submodule "legal_agent_benchmarks/harvey-labs"]
 	path = legal_agent_benchmarks/harvey-labs
 	url = https://github.com/harveyai/harvey-labs.git
-[submodule "reference/LexRel"]
-	path = reference/LexRel
+[submodule "legal_benchmarks/LexRel"]
+	path = legal_benchmarks/LexRel
 	url = https://github.com/thunlp/LexRel.git
-[submodule "reference/MSLR-Bench"]
-	path = reference/MSLR-Bench
+[submodule "legal_benchmarks/MSLR-Bench"]
+	path = legal_benchmarks/MSLR-Bench
 	url = https://github.com/yuwenhan07/MSLR-Bench.git
-[submodule "reference/LawShift"]
-	path = reference/LawShift
+[submodule "legal_benchmarks/LawShift"]
+	path = legal_benchmarks/LawShift
 	url = https://huggingface.co/datasets/triangularPeach/LawShift
 [submodule "legal_resources/Legal-Skills-Chinese"]
 	path = legal_resources/Legal-Skills-Chinese
@@ -46,23 +46,23 @@
 [submodule "legal_agent_benchmarks/MASER"]
 	path = legal_agent_benchmarks/MASER
 	url = https://github.com/FudanDISC/MASER.git
-[submodule "reference/DISC-LawLLM"]
-	path = reference/DISC-LawLLM
+[submodule "legal_training_datasets/DISC-LawLLM"]
+	path = legal_training_datasets/DISC-LawLLM
 	url = https://github.com/FudanDISC/DISC-LawLLM.git
-[submodule "reference/LAW-GPT"]
-	path = reference/LAW-GPT
+[submodule "legal_training_datasets/LAW-GPT"]
+	path = legal_training_datasets/LAW-GPT
 	url = https://github.com/LiuHC0428/LAW-GPT.git
-[submodule "reference/LEVEN"]
-	path = reference/LEVEN
+[submodule "legal_benchmarks/LEVEN"]
+	path = legal_benchmarks/LEVEN
 	url = https://github.com/thunlp/LEVEN.git
-[submodule "reference/LeCaRDv2"]
-	path = reference/LeCaRDv2
+[submodule "legal_benchmarks/LeCaRDv2"]
+	path = legal_benchmarks/LeCaRDv2
 	url = https://github.com/THUIR/LeCaRDv2.git
-[submodule "reference/MUSER"]
-	path = reference/MUSER
+[submodule "legal_benchmarks/MUSER"]
+	path = legal_benchmarks/MUSER
 	url = https://github.com/THUlawtech/MUSER.git
-[submodule "reference/legalbenchrag"]
-	path = reference/legalbenchrag
+[submodule "legal_benchmarks/legalbenchrag"]
+	path = legal_benchmarks/legalbenchrag
 	url = https://github.com/zeroentropy-ai/legalbenchrag.git
 [submodule "legal_agent_benchmarks/J1Bench"]
 	path = legal_agent_benchmarks/J1Bench
@@ -73,9 +73,75 @@
 [submodule "legal_agent_benchmarks/LegalAgentBench"]
 	path = legal_agent_benchmarks/LegalAgentBench
 	url = https://github.com/CSHaitao/LegalAgentBench.git
-[submodule "reference/LexChain"]
-	path = reference/LexChain
+[submodule "legal_benchmarks/LexChain"]
+	path = legal_benchmarks/LexChain
 	url = https://github.com/thunlp/LexChain.git
 [submodule "legal_resources/Laws"]
 	path = legal_resources/Laws
 	url = https://github.com/LawRefBook/Laws.git
+[submodule "legal_agent_benchmarks/SimCourt"]
+	path = legal_agent_benchmarks/SimCourt
+	url = https://github.com/Miracle-2001/SimCourt.git
+[submodule "legal_agent_benchmarks/Civil-Court"]
+	path = legal_agent_benchmarks/Civil-Court
+	url = https://github.com/foggpoy/Civil-Court.git
+[submodule "legal_agent_benchmarks/LeCoDe"]
+	path = legal_agent_benchmarks/LeCoDe
+	url = https://github.com/PiLab-ZJU/LeCoDe.git
+[submodule "legal_benchmarks/LexRubric"]
+	path = legal_benchmarks/LexRubric
+	url = https://github.com/foggpoy/LexRubric.git
+[submodule "legal_benchmarks/AR-Bench"]
+	path = legal_benchmarks/AR-Bench
+	url = https://github.com/Yifei6672/AR-Bench.git
+[submodule "legal_benchmarks/To-Judge-or-Not-to-Judge"]
+	path = legal_benchmarks/To-Judge-or-Not-to-Judge
+	url = https://github.com/Si1entt/To-Judge-or-Not-to-Judge.git
+[submodule "legal_benchmarks/Legal-Rule-Induction"]
+	path = legal_benchmarks/Legal-Rule-Induction
+	url = https://github.com/HKUST-KnowComp/Legal-Rule-Induction.git
+[submodule "legal_benchmarks/CMML"]
+	path = legal_benchmarks/CMML
+	url = https://github.com/magicalpig2003/CMML.git
+[submodule "legal_benchmarks/IPBench"]
+	path = legal_benchmarks/IPBench
+	url = https://github.com/IPBench/IPBench.git
+[submodule "legal_benchmarks/SLARD"]
+	path = legal_benchmarks/SLARD
+	url = https://github.com/xiaobo-Chen/SLARD.git
+[submodule "legal_benchmarks/ClaimGen-CN"]
+	path = legal_benchmarks/ClaimGen-CN
+	url = https://github.com/JosieZhou00/ClaimGen-CN.git
+[submodule "legal_benchmarks/LFPBench"]
+	path = legal_benchmarks/LFPBench
+	url = https://github.com/HPRCEST/LFPBench.git
+[submodule "legal_benchmarks/NG"]
+	path = legal_benchmarks/NG
+	url = https://github.com/ke-01/NG.git
+[submodule "legal_benchmarks/LawReasoningBenchmark"]
+	path = legal_benchmarks/LawReasoningBenchmark
+	url = https://github.com/cocacola-lab/LawReasoningBenchmark.git
+[submodule "legal_benchmarks/LexPam"]
+	path = legal_benchmarks/LexPam
+	url = https://github.com/ke-01/LexPam.git
+[submodule "legal_benchmarks/CaseGen"]
+	path = legal_benchmarks/CaseGen
+	url = https://github.com/CSHaitao/CaseGen.git
+[submodule "legal_benchmarks/patent-bench"]
+	path = legal_benchmarks/patent-bench
+	url = https://github.com/patsnap/patent-bench.git
+[submodule "legal_benchmarks/MoZi"]
+	path = legal_benchmarks/MoZi
+	url = https://github.com/AI-for-Science/MoZi.git
+[submodule "legal_benchmarks/LawFactsQA-TW"]
+	path = legal_benchmarks/LawFactsQA-TW
+	url = https://github.com/NCHU-NLP-Lab/LawFactsQA-TW.git
+[submodule "legal_benchmarks/LeCaRD"]
+	path = legal_benchmarks/LeCaRD
+	url = https://github.com/myx666/LeCaRD.git
+[submodule "legal_benchmarks/CAIL2018"]
+	path = legal_benchmarks/CAIL2018
+	url = https://github.com/china-ai-law-challenge/CAIL2018.git
+[submodule "legal_training_datasets/lawyer-llama"]
+	path = legal_training_datasets/lawyer-llama
+	url = https://github.com/AndrewZhe/lawyer-llama.git

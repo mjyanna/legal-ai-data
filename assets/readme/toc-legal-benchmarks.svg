@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="170">
+<defs>
+<linearGradient id="bg" x2="1" y2="1">
+<stop stop-color="#0a1428"/>
+<stop offset="1" stop-color="#143246"/>
+</linearGradient>
+</defs>
+<rect width="220" height="170" rx="13" fill="url(#bg)"/>
+<g stroke="#62def1" fill="none" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" transform="translate(18 18)">
+<path d="M3 3v18h19M7 16v-5m6 5V4m6 12V8"/>
+</g>
+<g stroke="#62def1" opacity=".15" fill="none">
+<circle cx="222" cy="-4" r="43"/>
+<circle cx="222" cy="-4" r="53"/>
+<circle cx="222" cy="-4" r="63"/>
+<circle cx="222" cy="-4" r="73"/>
+<circle cx="222" cy="-4" r="83"/>
+<circle cx="222" cy="-4" r="93"/>
+<circle cx="222" cy="-4" r="103"/>
+</g>
+<g font-family="Arial,sans-serif">
+<text x="200" y="44" text-anchor="end" font-size="32" fill="#62def1" font-weight="bold">34</text>
+<text x="18" y="78" font-size="17" font-weight="bold" fill="white">Legal Benchmarks</text>
+<text x="18" y="102" font-size="13" fill="#62def1" letter-spacing="2">法律评测</text>
+<text x="18" y="130" font-size="13" fill="#d4e1ed">按原始任务评测法律知识、</text>
+<text x="18" y="150" font-size="13" fill="#d4e1ed">推理、检索与文书生成能力</text>
+</g>
+</svg>

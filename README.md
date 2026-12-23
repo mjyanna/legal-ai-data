@@ -2,61 +2,135 @@
   <img src="assets/readme/hero.svg" width="100%" alt="Legal AI Data — open-source legal AI training data, evaluation datasets and benchmarks">
 </p>
 
-<p align="center">
-  <a href="#legal-agent-benchmarks"><img src="https://img.shields.io/badge/Legal_Agent_Benchmarks-7-2563eb?style=flat-square" alt="Legal Agent Benchmarks: 7 projects"></a>
-  <a href="#reference"><img src="https://img.shields.io/badge/Reference-18-0f766e?style=flat-square" alt="Reference: 18 projects"></a>
-  <a href="#legal-resources--skills"><img src="https://img.shields.io/badge/Legal_Resources_%26_Skills-2-64748b?style=flat-square" alt="Legal Resources & Skills: 2 projects"></a>
-</p>
-
 开源法律 AI 数据集与评测基准的整理，包括每个资源的数据结构、任务类型、评价方式和原始链接，另附相关法律资源与工具。
 
 本项目持续更新。如果你正在开始一项研究、想复现某个工作，或只是想看看这个领域有哪些数据，希望这里能帮你省些时间。欢迎提 Issue 补充资源！
 
-## Table of Contents
+<a id="table-of-contents"></a>
+
+<p align="center">
+  <a href="#legal-agent-benchmarks"><img width="24%" src="assets/readme/toc-legal-agent-benchmarks.svg" alt="Agent Benchmarks，法律智能体评测，10 个项目。评测工具调用、多角色协作与多步法律任务中的交互能力。"></a>
+  <a href="#legal-benchmarks"><img width="24%" src="assets/readme/toc-legal-benchmarks.svg" alt="Legal Benchmarks，法律评测，34 个项目。按原始任务评测法律知识、推理、检索与文书生成能力。"></a>
+  <a href="#legal-training-datasets"><img width="24%" src="assets/readme/toc-legal-training-datasets.svg" alt="Training Datasets，训练数据，5 个项目。用于训练法律模型的指令、问答与多轮对话数据。"></a>
+  <a href="#legal-resources--skills"><img width="24%" src="assets/readme/toc-legal-resources--skills.svg" alt="Resources &amp; Skills，资源与技能，3 个项目。供模型和智能体使用的开源法律知识库、工具与技能。"></a>
+</p>
 
 <details>
-<summary>展开完整目录</summary>
+<summary><strong>查看全部 52 个项目</strong></summary>
 
-- [Legal Agent Benchmarks](#legal-agent-benchmarks)
-  - [LegalAgentBench](#legalagentbench)
-  - [J1-Bench / J1-Eval](#j1-bench--j1-eval)
-  - [MASER / MILE](#maser--mile)
-  - [LEGALWORLD / LongJud-Bench](#legalworld--longjud-bench)
-  - [DLawBench](#dlawbench)
-  - [SimuCourt / AgentsCourt](#simucourt--agentscourt)
-  - [Harvey LAB](#harvey-lab)
-- [Reference](#reference)
-  - [PLawBench](#plawbench)
-  - [LegalBench](#legalbench)
-  - [LawBench](#lawbench)
-  - [LexEval](#lexeval)
-  - [LAiW](#laiw)
-  - [UCL-Bench](#ucl-bench)
-  - [JuDGE](#judge)
-  - [LegalBench-RAG](#legalbench-rag)
-  - [LEVEN](#leven)
-  - [LawShift](#lawshift)
-  - [MUSER](#muser)
-  - [LeCaRDv2](#lecardv2)
-  - [LexChain](#lexchain)
-  - [LexRel](#lexrel)
-  - [MSLR-Bench](#mslr-bench)
-  - [DISC-LawLLM](#disc-lawllm)
-  - [LAW-GPT](#law-gpt)
-  - [LawInstruct](#lawinstruct)
-- [Legal Resources &amp; Skills](#legal-resources--skills)
-  - [Laws](#laws)
-  - [Legal-Skills-Chinese](#legal-skills-chinese)
-- [General Observations](#general-observations)
-- [License](#license)
+<h4>Agent Benchmarks</h4>
+
+<table>
+  <tr>
+    <td width="300"><a href="#legalagentbench">LegalAgentBench</a></td>
+    <td width="300"><a href="#j1-bench--j1-eval">J1-Bench&nbsp;/&nbsp;J1-Eval</a></td>
+    <td width="300"><a href="#maser--mile">MASER&nbsp;/&nbsp;MILE</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#legalworld--longjud-bench">LEGALWORLD&nbsp;/&nbsp;LongJud-Bench</a></td>
+    <td width="300"><a href="#dlawbench">DLawBench</a></td>
+    <td width="300"><a href="#simucourt--agentscourt">SimuCourt&nbsp;/&nbsp;AgentsCourt</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#harvey-lab">Harvey&nbsp;LAB</a></td>
+    <td width="300"><a href="#simcourt">SimCourt</a></td>
+    <td width="300"><a href="#civil-court">Civil&nbsp;Court</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#lecode">LeCoDe</a></td>
+  </tr>
+</table>
+
+<h4>Legal Benchmarks</h4>
+
+<table>
+  <tr>
+    <td width="300"><a href="#plawbench">PLawBench</a></td>
+    <td width="300"><a href="#legalbench">LegalBench</a></td>
+    <td width="300"><a href="#lawbench">LawBench</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#lexeval">LexEval</a></td>
+    <td width="300"><a href="#laiw">LAiW</a></td>
+    <td width="300"><a href="#ucl-bench">UCL-Bench</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#judge">JuDGE</a></td>
+    <td width="300"><a href="#legalbench-rag">LegalBench-RAG</a></td>
+    <td width="300"><a href="#leven">LEVEN</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#lawshift">LawShift</a></td>
+    <td width="300"><a href="#muser">MUSER</a></td>
+    <td width="300"><a href="#lecardv2">LeCaRDv2</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#lexchain">LexChain</a></td>
+    <td width="300"><a href="#lexrel">LexRel</a></td>
+    <td width="300"><a href="#mslr-bench">MSLR-Bench</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#lexrubric">LexRubric</a></td>
+    <td width="300"><a href="#ar-bench">AR-Bench</a></td>
+    <td width="300"><a href="#focallaw">FocalLaw</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#lri">LRI</a></td>
+    <td width="300"><a href="#cmml">CMML</a></td>
+    <td width="300"><a href="#tw-legalbench">TW-LegalBench</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#ipbench">IPBench</a></td>
+    <td width="300"><a href="#slard">SLARD</a></td>
+    <td width="300"><a href="#claimgen-cn">ClaimGen-CN</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#lfpbench">LFPBench</a></td>
+    <td width="300"><a href="#ljpiv">LJPIV</a></td>
+    <td width="300"><a href="#lawreasoningbenchmark">LawReasoningBenchmark</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#lexnum">LexNum</a></td>
+    <td width="300"><a href="#casegen">CaseGen</a></td>
+    <td width="300"><a href="#patsnap-patent-bench">PatSnap&nbsp;Patent&nbsp;Bench</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#mozip">MoZIP</a></td>
+    <td width="300"><a href="#lawfactsqa-tw">LawFactsQA-TW</a></td>
+    <td width="300"><a href="#lecard">LeCaRD</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#cail-系列">CAIL&nbsp;系列</a></td>
+  </tr>
+</table>
+
+<h4>Training Datasets</h4>
+
+<table>
+  <tr>
+    <td width="300"><a href="#disc-lawllm">DISC-LawLLM</a></td>
+    <td width="300"><a href="#law-gpt">LAW-GPT</a></td>
+    <td width="300"><a href="#lawinstruct">LawInstruct</a></td>
+  </tr>
+  <tr>
+    <td width="300"><a href="#mozi-ip-instructions">MoZi&nbsp;IP&nbsp;Instructions</a></td>
+    <td width="300"><a href="#lawyer-llama">Lawyer&nbsp;LLaMA</a></td>
+  </tr>
+</table>
+
+<h4>Resources &amp; Skills</h4>
+
+<table>
+  <tr>
+    <td width="300"><a href="#laws">Laws</a></td>
+    <td width="300"><a href="#legal-skills-chinese">Legal-Skills-Chinese</a></td>
+    <td width="300"><a href="#香港法例目录">香港法例目录</a></td>
+  </tr>
+</table>
 
 </details>
 
-收录口径：
-
-- **Legal Agent Benchmarks**：明确评测法律智能体、交互式法律环境、工具调用、多角色协作或长流程法律任务。
-- **Reference**：相关法律评测、训练资源及研究方法。
-- **Legal Resources & Skills**：供模型或智能体使用的开源法律知识资源与技能。
+---
 
 License 列依据项目许可证文件及 README 声明填写；`-` 表示未找到明确许可声明。未单列数据许可时，不代表已确认所有附带数据均适用仓库许可证。
 
@@ -147,6 +221,36 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
       <td>合⁠同⁠审⁠查、<br>条⁠款⁠提⁠取、<br>尽⁠职⁠调⁠查、<br>法⁠律⁠研⁠究、<br>备⁠忘⁠录⁠生⁠成、<br>文⁠件⁠比⁠较、<br>交⁠易⁠文⁠书⁠起⁠草、<br>诉⁠讼/监⁠管⁠任⁠务⁠处⁠理</td>
       <td>商⁠事、交⁠易、诉⁠讼、监⁠管、税⁠务、知⁠识⁠产⁠权⁠等；<br>含⁠白⁠领⁠犯⁠罪/调⁠查</td>
       <td><a href="https://github.com/harveyai/harvey-labs/blob/HEAD/LICENSE">MIT</a></td>
+    </tr>
+    <tr valign="top">
+      <td>SimCourt</td>
+      <td>China /<br> Chinese</td>
+      <td><em>Chinese Court Simulation with LLM-Based Agent System</em></td>
+      <td><a href="https://github.com/Miracle-2001/SimCourt">GitHub</a>,<br> <a href="https://arxiv.org/abs/2508.17322">Paper</a></td>
+      <td>过程评测 50 份；裁判预测 200 份</td>
+      <td>庭审模拟；<br>裁判预测</td>
+      <td>刑事</td>
+      <td><a href="https://github.com/Miracle-2001/SimCourt/blob/HEAD/LICENSE">MIT</a></td>
+    </tr>
+    <tr valign="top">
+      <td>Civil Court</td>
+      <td>China /<br> Chinese</td>
+      <td><em>Civil Court Simulation with Large Language Models</em></td>
+      <td><a href="https://github.com/foggpoy/Civil-Court">GitHub</a>,<br> <a href="https://arxiv.org/abs/2606.09632">Paper</a></td>
+      <td>100 案；17,228 条法条记录</td>
+      <td>多轮庭审；<br>法条检索；<br>民事裁判</td>
+      <td>民事</td>
+      <td><a href="https://github.com/foggpoy/Civil-Court/blob/HEAD/LICENSE">MIT</a></td>
+    </tr>
+    <tr valign="top">
+      <td>LeCoDe</td>
+      <td>China /<br> Chinese</td>
+      <td><em>LeCoDe: A Benchmark Dataset for Interactive Legal Consultation Dialogue Evaluation</em></td>
+      <td><a href="https://github.com/PiLab-ZJU/LeCoDe">GitHub</a>,<br> <a href="https://aclanthology.org/2026.acl-long.1667/">Paper</a></td>
+      <td>3,696 组对话；110,008 轮</td>
+      <td>事实澄清；<br>法律建议</td>
+      <td>法律咨询</td>
+      <td><a href="https://github.com/PiLab-ZJU/LeCoDe#readme">CC BY-NC-ND 4.0（限科研）</a></td>
     </tr>
   </tbody>
 </table>
@@ -494,7 +598,57 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
 
 - **评价方式**：每个 `task.json` 的 `criteria` 都是独立的 pass/fail 条件，由 LLM judge 根据指定 deliverable 判断是否通过。任务采用 all-pass 规则：只有全部 criteria 通过才得 1.0，否则得 0；报告同时展示通过的 criteria 数量、失败项和按任务/领域/模型的汇总结果。
 
-## Reference
+### SimCourt
+
+- **数据结构**：按诉讼角色分配案卷材料。过程评测与裁判预测分别存放，目录中的文件数不代表互不重复的案件数。以下节选自本地 `data/data_judgment_prediction/61/data_anonymized.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "defendant_information": "被告人王某甲，男，汉族，文化程度XXX，户籍XXX，无犯罪前科。",
+  "prosecution_statement": "河北省涿州市人民检察院  \n起 诉 书  \n\n涿检公诉刑诉〔2017〕36号  \n\n被告人王某甲，男，汉族，文化程度XXX，户籍XXX，……",
+  "evidence": [
+    [
+      "1.被告人在侦查阶段的供述：（1）案件经过。2014年12月21日23时许，在107国道西管头村口，我与王某丙、王某乙、李某甲在祥和轩饭……"
+    ]
+  ],
+  "term": 12.0
+}
+```
+
+- **评价方式**：分别检查庭审过程和最终判决。过程评测包含人工对照标注，裁判预测将模拟庭审后的判决与参考结果比较。
+
+### Civil Court
+
+- **数据结构**：案件文件保留当事人、诉讼请求和裁判材料。庭审中法官、原告和被告按阶段发言，并检索本地法条库。以下节选自本地 `data/selected_cases.jsonl`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "id": 393,
+  "title": "中国农业银行股份有限公司武汉汉阳支行与武汉庄胜崇光百货商场、北京庄胜崇光百货商场金融借款合同纠纷一审民事判决书"
+}
+```
+
+- **评价方式**：将模拟裁判与真实裁判比较。结论一致性、责任分配、数额、法律依据和多方多项处理的权重分别为 35%、20%、25%、10%、10%。
+
+### LeCoDe
+
+- **数据结构**：训练集 2,956 组，测试集 740 组，分别对应 LeCoDe_trainset.jsonl 和 LeCoDe_testset.jsonl。完整数据须使用机构邮箱提交签署的申请协议。以下按 [交互代码](https://github.com/PiLab-ZJU/LeCoDe/blob/HEAD/src/lecode_main.py)和[评测代码](https://github.com/PiLab-ZJU/LeCoDe/blob/HEAD/src/evaluator.py)列出 hard 模式读取的字段路径。未取得授权数据，仅展示结构。
+
+```text
+单条 JSONL 记录
+├── id
+├── initial_query
+├── key_fact_dict_hard_version
+│   ├── 原子事实
+│   └── 重要性分数
+└── suggestion
+```
+
+- **评价方式**：让律师模型通过追问获取事实，分别评价澄清的有效性、效率和最终建议质量。建议质量结合自动指标与模型评审。
+
+<a id="reference"></a>
+
+## Legal Benchmarks
 
 > 表格较宽，窄屏下可左右滚动查看。
 
@@ -663,34 +817,194 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
       <td><a href="https://github.com/yuwenhan07/MSLR-Bench/blob/HEAD/LICENSE">Apache-2.0</a></td>
     </tr>
     <tr valign="top">
-      <td>DISC-LawLLM</td>
+      <td>LexRubric</td>
       <td>China /<br> Chinese</td>
-      <td>DISC-LawLLM:<br>Fine-tuning Large Language<br>Models for Intelligent Legal<br>Services</td>
-      <td><a href="https://github.com/FudanDISC/DISC-LawLLM">GitHub</a>,<br> <a href="https://huggingface.co/datasets/ShengbinYue/DISC-Law-SFT">Dataset</a></td>
-      <td>本⁠地 4 个 SFT 文⁠件，分⁠别⁠为 166,758 / 79,692 / 16,000 / 23,331 条；<br>另⁠含⁠评⁠测⁠集</td>
-      <td>指⁠令⁠微⁠调；<br>法⁠律⁠问⁠答；<br>知⁠识⁠增⁠强；<br>配⁠套⁠法⁠律⁠评⁠测</td>
-      <td>综⁠合</td>
-      <td>代⁠码：<a href="https://github.com/FudanDISC/DISC-LawLLM/blob/HEAD/LICENSE">Apache-2.0</a>；<br>SFT 数⁠据：<a href="https://huggingface.co/datasets/ShengbinYue/DISC-Law-SFT/blob/main/README.md">Apache-2.0</a></td>
+      <td><em>LexRubric: A Rubric-Guided Diagnostic Benchmark for Open-Ended Legal Tasks</em></td>
+      <td><a href="https://github.com/foggpoy/LexRubric">GitHub</a>,<br> <a href="https://aclanthology.org/2026.emnlp-main.792/">Paper</a></td>
+      <td>649 题；14 个场景；本地 12,335 条评分标准</td>
+      <td>法律咨询；<br>司法考试</td>
+      <td>综合</td>
+      <td><a href="https://github.com/foggpoy/LexRubric/blob/HEAD/LICENSE">MIT</a></td>
     </tr>
     <tr valign="top">
-      <td>LAW-GPT</td>
+      <td>AR-Bench</td>
       <td>China /<br> Chinese</td>
-      <td>-</td>
-      <td><a href="https://github.com/LiuHC0428/LAW-GPT">GitHub</a></td>
-      <td>本⁠地⁠清⁠洗⁠问⁠答 51,585 条；<br>带⁠法⁠律⁠依⁠据⁠问⁠答 92,373 条</td>
-      <td>法⁠律⁠问⁠答⁠训⁠练；<br>法⁠条⁠支⁠撑⁠回⁠答；<br>检⁠索⁠增⁠强</td>
-      <td>综⁠合</td>
+      <td><em>AR-Bench: Benchmarking Legal Reasoning with Judgment Error Detection, Classification and Correction for Chinese Criminal Cases</em></td>
+      <td><a href="https://github.com/Yifei6672/AR-Bench">GitHub</a>,<br> <a href="https://aclanthology.org/2026.emnlp-main.1268/">Paper</a>,<br> <a href="https://huggingface.co/datasets/Yifei6672/AR-Bench">Dataset</a></td>
+      <td>8,700 份单被告裁判；3 项任务</td>
+      <td>错误检测；<br>错误分类；<br>裁判纠正</td>
+      <td>刑事</td>
+      <td><a href="https://github.com/Yifei6672/AR-Bench#readme">MIT</a></td>
+    </tr>
+    <tr valign="top">
+      <td>FocalLaw</td>
+      <td>China /<br> Chinese</td>
+      <td><em>To Judge or Not to Judge: Can Large Language Models Leverage the Dispute Focus in Legal Judgment?</em></td>
+      <td><a href="https://github.com/Si1entt/To-Judge-or-Not-to-Judge">GitHub</a>,<br> <a href="https://aclanthology.org/2026.acl-long.1410/">Paper</a></td>
+      <td>1,000 件民事案件</td>
+      <td>争议焦点识别；<br>裁判分析</td>
+      <td>民事</td>
+      <td><a href="https://github.com/Si1entt/To-Judge-or-Not-to-Judge/blob/HEAD/LICENSE">代码：MIT</a>；<br><a href="https://github.com/Si1entt/To-Judge-or-Not-to-Judge/blob/HEAD/LICENSE-DATA">衍生数据：CC BY-NC 4.0</a></td>
+    </tr>
+    <tr valign="top">
+      <td>LRI</td>
+      <td>China /<br> Chinese</td>
+      <td><em>Legal Rule Induction: Towards Generalizable Principle Discovery from Analogous Judicial Precedents</em></td>
+      <td><a href="https://github.com/HKUST-KnowComp/Legal-Rule-Induction">GitHub</a>,<br> <a href="https://aclanthology.org/2026.emnlp-main.963/">Paper</a></td>
+      <td>训练 5,121 组（38,088 案）；专家测试 216 组</td>
+      <td>类案归纳；<br>法律规则生成</td>
+      <td>综合</td>
       <td>-</td>
     </tr>
     <tr valign="top">
-      <td>LawInstruct</td>
-      <td>Multiple jurisdictions /<br> Multilingual</td>
-      <td>FLawN-T5:<br>An Empirical Examination of<br>Effective Instruction-Tuning<br>Data Mixtures for Legal<br>Reasoning</td>
-      <td><a href="https://github.com/JoelNiklaus/LawInstruct">GitHub</a>,<br> <a href="https://github.com/JoelNiklaus/LawInstruct#setup">Data setup</a>（原始数据入口当前返回 401）</td>
-      <td>本⁠地⁠为⁠数⁠据⁠构⁠建⁠代⁠码⁠与⁠指⁠令⁠模⁠板；<br>未⁠核⁠实⁠完⁠整⁠生⁠成⁠数⁠据⁠规⁠模</td>
-      <td>多⁠语⁠言⁠法⁠律⁠指⁠令⁠数⁠据⁠构⁠建；<br>问⁠答、<br>分⁠类、<br>摘⁠要⁠等⁠任⁠务⁠转⁠换</td>
-      <td>多⁠法⁠域；<br>综⁠合</td>
+      <td>CMML</td>
+      <td>China /<br> Chinese</td>
+      <td><em>Generating Complete Court Judgments with Large Language Models: A Study on CMML</em></td>
+      <td><a href="https://github.com/magicalpig2003/CMML">GitHub</a>,<br> <a href="https://aclanthology.org/2026.findings-emnlp.1086/">Paper</a></td>
+      <td>单被告 133,050 件；多被告 33,600 件</td>
+      <td>多被告判决生成；<br>刑罚预测</td>
+      <td>刑事</td>
+      <td><a href="https://github.com/magicalpig2003/CMML/blob/HEAD/LICENSE">MIT</a></td>
+    </tr>
+    <tr valign="top">
+      <td>TW-LegalBench</td>
+      <td>Taiwan /<br> Traditional Chinese</td>
+      <td><em>TW-LegalBench: Measuring Taiwanese Legal Understanding</em></td>
+      <td><a href="https://arxiv.org/abs/2606.18699">Paper</a>,<br> <a href="https://huggingface.co/datasets/feiyuehchen/TW-LegalBench">Dataset</a></td>
+      <td>选择题逾 16,000 道；申论 117 道；刑事判决 14,325 份</td>
+      <td>考试问答；<br>判决预测</td>
+      <td>综合；刑事</td>
+      <td><a href="https://huggingface.co/datasets/feiyuehchen/TW-LegalBench">CC BY-SA 4.0</a></td>
+    </tr>
+    <tr valign="top">
+      <td>IPBench</td>
+      <td>China, US /<br> Chinese, English</td>
+      <td><em>IPBench: Benchmarking the Knowledge of Large Language Models in Intellectual Property</em></td>
+      <td><a href="https://github.com/IPBench/IPBench">GitHub</a>,<br> <a href="https://arxiv.org/abs/2504.15524">Paper</a>,<br> <a href="https://huggingface.co/datasets/IPBench/IPBench">Dataset</a></td>
+      <td>10,374 条；20 项任务（含英文）</td>
+      <td>理解；<br>推理；<br>分类；<br>生成</td>
+      <td>知识产权</td>
+      <td><a href="https://huggingface.co/datasets/IPBench/IPBench">数据：ODC-BY</a></td>
+    </tr>
+    <tr valign="top">
+      <td>SLARD</td>
+      <td>China /<br> Chinese</td>
+      <td><em>SLARD: A Chinese Superior Legal Article Retrieval Dataset</em></td>
+      <td><a href="https://github.com/xiaobo-Chen/SLARD">GitHub</a>,<br> <a href="https://aclanthology.org/2025.coling-main.50/">Paper</a></td>
+      <td>2,627 条查询；9,184 条候选</td>
+      <td>上位法条检索</td>
+      <td>行政法规；规章</td>
       <td>-</td>
+    </tr>
+    <tr valign="top">
+      <td>ClaimGen-CN</td>
+      <td>China /<br> Chinese</td>
+      <td><em>ClaimGen-CN: A Large-scale Chinese Dataset for Legal Claim Generation</em></td>
+      <td><a href="https://github.com/JosieZhou00/ClaimGen-CN">GitHub</a>,<br> <a href="https://aclanthology.org/2025.findings-emnlp.658/">Paper</a>,<br> <a href="https://huggingface.co/datasets/Josieeee/ClaimGen-CN">Dataset</a></td>
+      <td>207,748 件；100 个案由</td>
+      <td>诉讼请求生成</td>
+      <td>民事</td>
+      <td>-</td>
+    </tr>
+    <tr valign="top">
+      <td>LFPBench</td>
+      <td>China /<br> Chinese</td>
+      <td><em>Legal Fact Prediction: The Missing Piece in Legal Judgment Prediction</em></td>
+      <td><a href="https://github.com/HPRCEST/LFPBench">GitHub</a>,<br> <a href="https://aclanthology.org/2025.emnlp-main.322/">Paper</a></td>
+      <td>657 件</td>
+      <td>证据分析；<br>事实认定</td>
+      <td>民事</td>
+      <td>-</td>
+    </tr>
+    <tr valign="top">
+      <td>LJPIV</td>
+      <td>China /<br> Chinese</td>
+      <td><em>Beyond Guilt: Legal Judgment Prediction with Trichotomous Reasoning</em></td>
+      <td><a href="https://github.com/ke-01/NG">GitHub</a>,<br> <a href="https://aclanthology.org/2025.findings-emnlp.95/">Paper</a></td>
+      <td>CAIL 训练 1,120；测试 560；另有 500 和 80 条跨域测试</td>
+      <td>无罪判断；<br>裁判预测</td>
+      <td>刑事</td>
+      <td>-</td>
+    </tr>
+    <tr valign="top">
+      <td>LawReasoningBenchmark</td>
+      <td>China /<br> Chinese</td>
+      <td><em>A Law Reasoning Benchmark for LLM with Tree-Organized Structures including Factum Probandum, Evidence and Experiences</em></td>
+      <td><a href="https://github.com/cocacola-lab/LawReasoningBenchmark">GitHub</a>,<br> <a href="https://aclanthology.org/2025.findings-acl.887/">Paper</a></td>
+      <td>453 案；2,627 个待证事实</td>
+      <td>证据组织；<br>树状推理</td>
+      <td>证据法</td>
+      <td><a href="https://github.com/cocacola-lab/LawReasoningBenchmark/blob/HEAD/LICENSE">MIT</a></td>
+    </tr>
+    <tr valign="top">
+      <td>LexNum</td>
+      <td>China /<br> Chinese</td>
+      <td><em>Legal Mathematical Reasoning with LLMs: Procedural Alignment through Two-Stage Reinforcement Learning</em></td>
+      <td><a href="https://github.com/ke-01/LexPam">GitHub</a>,<br> <a href="https://arxiv.org/abs/2504.02590">Paper</a></td>
+      <td>本地训练 2,964 条；测试 743 条</td>
+      <td>法律数值计算</td>
+      <td>劳动；工伤；交通事故</td>
+      <td>-</td>
+    </tr>
+    <tr valign="top">
+      <td>CaseGen</td>
+      <td>China /<br> Chinese</td>
+      <td><em>CaseGen: A Benchmark for Multi-Stage Legal Case Documents Generation</em></td>
+      <td><a href="https://github.com/CSHaitao/CaseGen">GitHub</a>,<br> <a href="https://huggingface.co/datasets/CSHaitao/CaseGen">Dataset</a>,<br> <a href="https://arxiv.org/abs/2502.17943">Paper</a></td>
+      <td>500 案；7 个文书部分</td>
+      <td>多阶段文书生成</td>
+      <td>民事</td>
+      <td><a href="https://github.com/CSHaitao/CaseGen#readme">CC BY-NC-SA 4.0</a></td>
+    </tr>
+    <tr valign="top">
+      <td>PatSnap Patent Bench</td>
+      <td>Multiple jurisdictions /<br> Chinese, English</td>
+      <td>-</td>
+      <td><a href="https://github.com/patsnap/patent-bench">GitHub</a></td>
+      <td>翻译 881 条；查新 569 条；外观检索 91 条</td>
+      <td>中英专利翻译；<br>专利检索</td>
+      <td>知识产权</td>
+      <td><a href="https://github.com/patsnap/patent-bench/blob/HEAD/LICENSE">CC BY-NC 4.0</a></td>
+    </tr>
+    <tr valign="top">
+      <td>MoZIP</td>
+      <td>Multilingual /<br> incl. Chinese</td>
+      <td><em>MoZIP: A Multilingual Benchmark to Evaluate Large Language Models in Intellectual Property</em></td>
+      <td><a href="https://github.com/AI-for-Science/MoZi">GitHub</a>,<br> <a href="https://aclanthology.org/2024.lrec-main.1018/">Paper</a></td>
+      <td>选择题 2,021 道；问答 100 条；匹配 1,000 条</td>
+      <td>选择题；<br>知识问答；<br>专利匹配</td>
+      <td>知识产权</td>
+      <td><a href="https://github.com/AI-for-Science/MoZi/blob/HEAD/LICENSE">仓库：Apache-2.0</a></td>
+    </tr>
+    <tr valign="top">
+      <td>LawFactsQA-TW</td>
+      <td>Taiwan /<br> Chinese, English</td>
+      <td><em>A Cross-Lingual Statutory Article Retrieval Dataset for Taiwan Legal Studies</em></td>
+      <td><a href="https://github.com/NCHU-NLP-Lab/LawFactsQA-TW">GitHub</a>,<br> <a href="https://arxiv.org/abs/2410.11450">Paper</a></td>
+      <td>人工标注 92 条；合成 172 条；法条 22,728 条</td>
+      <td>跨语言法条检索</td>
+      <td>民事；刑事；行政</td>
+      <td>-</td>
+    </tr>
+    <tr valign="top">
+      <td>LeCaRD</td>
+      <td>China /<br> Chinese</td>
+      <td><em>LeCaRD: A Legal Case Retrieval Dataset for Chinese Law System</em></td>
+      <td><a href="https://github.com/myx666/LeCaRD">GitHub</a>,<br> <a href="https://ir.webis.de/anthology/publications/rec%2Bconf%2Bsigir%2BMaSW000M21">Paper</a></td>
+      <td>107 个查询；每题 100 篇候选</td>
+      <td>类案检索</td>
+      <td>刑事</td>
+      <td><a href="https://github.com/myx666/LeCaRD/blob/HEAD/LICENSE">仓库：MIT</a></td>
+    </tr>
+    <tr valign="top">
+      <td>CAIL 系列</td>
+      <td>China /<br> Chinese</td>
+      <td><em>CAIL2018: A Large-Scale Legal Dataset for Judgment Prediction</em></td>
+      <td><a href="https://github.com/china-ai-law-challenge/CAIL2018">GitHub</a>,<br> <a href="https://arxiv.org/abs/1807.02478">Paper</a>,<br> <a href="https://github.com/china-ai-law-challenge">历届赛事</a></td>
+      <td>CAIL2018 超过 260 万件；后续按赛道划分</td>
+      <td>判决预测；<br>阅读理解；<br>法律计算；<br>主观题</td>
+      <td>综合</td>
+      <td><a href="https://github.com/china-ai-law-challenge/CAIL2018/blob/HEAD/LICENSE">仓库：MIT</a></td>
     </tr>
   </tbody>
 </table>
@@ -787,7 +1101,17 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
 
 ### LawBench
 
-- **数据结构**：以下任务表来自[原仓库 README](https://github.com/open-compass/LawBench#-数据集)，每项任务包含 500 个示例。
+- **数据结构**：以下为本地 `data/zero_shot/1-1.json` 中的法条背诵样本，答案沿用数据集原文。
+
+```json
+{
+  "instruction": "回答以下问题，只需直接给出法条内容:",
+  "question": "民法商法公司法第六十条的内容是什么？",
+  "answer": "答案:一人有限责任公司章程由股东制定。"
+}
+```
+
+以下任务表来自[原仓库 README](https://github.com/open-compass/LawBench#-数据集)，每项任务包含 500 个示例。
 
 <table>
 <thead>
@@ -951,7 +1275,15 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
 
 ### LexEval
 
-- **数据结构**：
+- **数据结构**：本地 `data/1_1.json` 每行一题。以下为首条记录，多选题答案用连续字母表示。
+
+```json
+{
+  "instruction": "请阅读以下选择题给出正确选项，不要解释原因。请只给出答案的序号。\n",
+  "input": "犯罪中止可以发生在:\nA: 犯罪的预备阶段\nB: 犯罪的实行阶段\nC: 犯罪行为尚未实行完毕的情况下\nD: 犯罪行为已经实行完毕的情况下",
+  "answer": "ABCD"
+}
+```
 
 ![LexEval 任务详情：能力层级、任务、评价指标、数据来源与测试集规模](https://raw.githubusercontent.com/CSHaitao/LexEval/044c695f62894deef41ad9a30797e1da0404945c/figure/tasks.png)
 
@@ -959,7 +1291,18 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
 
 ### LAiW
 
-- **数据结构**：
+- **数据结构**：以下节选自官方 [legal-er](https://huggingface.co/datasets/daishen/legal-er) 测试集的要素识别任务。提示词中段已省略，候选标签仅展示前三项。
+
+```json
+{
+  "id": 3355,
+  "text": "另查明，2016年9月19日被告尹某某被辞退。",
+  "query": "请根据以下劳动争议领域的裁判文书的部分句段，识别其涉及的要素，可供选择……文本：'另查明，2016年9月19日被告尹某某被辞退。' \n回答:",
+  "answer": "LB1",
+  "choices": ["LB1", "LB2", "LB3"],
+  "gold": 0
+}
+```
 
 <table>
   <thead>
@@ -1478,6 +1821,537 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
 
 - **主要贡献**：基于内幕交易案件构建结构化信息抽取与案件分析、裁判预测任务，并设计专家推理链及评价方法，研究推理链对法律推理表现的影响。
 
+### LexRubric
+
+- **数据结构**：`falvzixun.json` 和 `sifakaoshi.json` 分别包含 473 道咨询题和 176 道考试题。逐题统计 `rubrics` 共 10,599 + 1,736 = 12,335 条，论文和上游 README 报告 12,337 条。以下节选自本地 `data/falvzixun.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "ID": 8881,
+  "question": "我想咨询：在司法实践中，如何依据《刑法》第一百四十四条及相关司法解释，认定是否构成生产、销售有毒、有害食品罪？请从客体、客观、主体、主观……",
+  "answer": "《中华人民共和国刑法（2023修正）》第一百四十四条【生产、销售有毒、有害食品罪】规定：在生产、销售的食品中掺入有毒、有害的非食品原料的……",
+  "rubrics": [
+    {
+      "criterion": "引用《刑法》第一百四十四条的基本规定（在生产、销售的食品中掺入有毒、有害的非食品原料，或者销售明知掺有有毒、有害的非食品原料的食品的行为……",
+      "point": 7,
+      "dimension": "法律准确性"
+    }
+  ]
+}
+```
+
+- **评价方式**：按题目逐条判断回答满足哪些评分标准，再按六个维度分析遗漏，便于区分事实、法律适用和建议质量问题。
+
+### AR-Bench
+
+- **数据结构**：在 [JuDGE](#judge) 基础上构造正常及反事实错误样本，错误涉及罪名、刑期和罚金。数据分布不能用于估计真实改判率。以下节选自 [AR-Bench](https://huggingface.co/datasets/Yifei6672/AR-Bench) 的 `train` 划分，对照标准罪名和注入错误后的罪名。
+
+```json
+{
+  "Index": 1007,
+  "CaseId": "（2017）津0106刑初154号",
+  "Standard_Crime_Type": [
+    "过失致人死亡罪"
+  ],
+  "Crime Type_error": [
+    "故意伤害罪"
+  ],
+  "Iserror": true
+}
+```
+
+- **评价方式**：三项任务独立评测。检测判断是否有错，分类确定受影响的裁判要素，纠正要求给出准确的罪名或刑罚数值。
+
+### FocalLaw
+
+- **数据结构**：以争议焦点连接庭审对话与判决文本。上游按 conversations 和 judgement_text 分目录存放，使用登记为自愿。以下节选自本地 `data/example_for_2.1/买卖合同纠纷/（2021）湘0903民初4259号.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "code": "（2021）湘0903民初4259号",
+  "dispute_focus": {
+    "0": "关于案涉货款的履行情况问题",
+    "1": "关于责任主体的问题",
+    "2": "关于逾期付款损失的确定问题"
+  },
+  "judgment_class": [
+    2
+  ]
+}
+```
+
+- **评价方式**：比较不同争议焦点信息下的模型表现，文本生成采用中文分词的 ROUGE-L 和 BERTScore，分类任务另计。
+
+### LRI
+
+- **数据结构**：一个样本由一组相似案件构成，训练和专家测试均按案件组计数。以下节选自本地 `data/gold.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "instruction": "\n请根据下列法律案例集抽取法律规则，并按照要求格式输出。\n\n【要素定义】\n法律规则必须同时包含以下三个要件：\n1. 假定条件：法律规则中……",
+  "input": "",
+  "output": "```json\n{\"explicit_rules\": [{\"类型\": \"刑事\", \"内容\": {\"假定条件\": \"具有完全刑事责任能力的……"
+}
+```
+
+- **主要贡献**：要求模型提炼可迁移的裁判规则，重点检验规则是否保留适用条件，能否避免过度概括或引入案外事实。
+
+### CMML
+
+- **数据结构**：案件下按被告分别记录罪名、法条及刑罚属性。上游 README 提供外部数据下载入口。以下为[作者网盘](https://drive.google.com/drive/folders/1Y8_NLYBVgw7pvGjJ4ZGZuCEG5H5Fr0nN)中 `CMML_test.json` 的首案节选。每名被告的判决属性保存在 `verdicts` 数组中。
+
+```json
+{
+  "defendants": [
+    "杨某某"
+  ],
+  "fact": "经审理查明：1、2018年12月3日至2018年12月23日，被告人杨某某在被害人张……",
+  "verdicts": [
+    {
+      "name": "杨某某",
+      "charges": [
+        "盗窃",
+        "诈骗",
+        "危险驾驶"
+      ],
+      "articles": [
+        {
+          "264": []
+        },
+        {
+          "266": []
+        },
+        {
+          "133.1": [
+            1
+          ]
+        }
+      ],
+      "detention": 0,
+      "surveillance": 0,
+      "imprisonment": 84,
+      "life_imprisonment": false,
+      "death_penalty": false,
+      "fine": 63000,
+      "probation": 0,
+      "term_of_penalty": 7
+    }
+  ],
+  "multi_defendants_flag": false,
+  "multi_charges_flag": true
+}
+```
+
+- **主要贡献**：在同一任务中处理单被告与多被告案件，区分不同被告的刑罚、罚金与缓刑等裁判内容。
+
+### TW-LegalBench
+
+- **数据结构**：繁体中文。试题包含选择题和附评分标准的申论题，刑事判决分为训练 13,790 份、测试 535 份。访问数据需同意向发布者提供联系信息。以下按[官方字段说明](https://github.com/feiyuehchen/TW-LegalBench/blob/main/DATASET.md)展示三种格式，保留文档中的占位符，申论题省略两个数组字段。
+
+选择题（`mcq`）
+
+```json
+{
+  "question_id": "a1-2020-q1",
+  "year": 2020,
+  "exam_id": "a1",
+  "exam_category": "公務人員考試",
+  "professional_level": "初等",
+  "profession": "...",
+  "subject": "法學大意",
+  "law_category": "Administrative",
+  "jurisdiction": "domestic",
+  "related_internal_law": "公務員懲戒法",
+  "related_international_law": "",
+  "question": "...",
+  "options": [
+    "...",
+    "...",
+    "...",
+    "..."
+  ],
+  "answer": "D"
+}
+```
+
+申论题（`oeq`）
+
+```json
+{
+  "question_id": "open-2020-commercial-q1",
+  "year": 2020,
+  "subject_code": "commercial",
+  "question_number": 1,
+  "points": 50,
+  "question_text": "...",
+  "scoring_points": [
+    {
+      "criterion_number": 1,
+      "content": "...",
+      "points": null
+    }
+  ]
+}
+```
+
+裁判预测（`ljp`）
+
+```json
+{
+  "case_id": "臺灣桃園地方法院108年度易字第878號刑事判決",
+  "court": "臺灣桃園地方法院",
+  "case_date": 20200227,
+  "year": 2020,
+  "case_reason": "侵占",
+  "crime_type": "侵占",
+  "fact": "...",
+  "main_result": "...",
+  "reasoning": "..."
+}
+```
+
+- **主要贡献**：将客观题作答、开放式论证与裁判预测分开，保留申论题的官方评分标准。
+
+### IPBench
+
+- **数据结构**：数据卡列出 instruction、input、output、task 等字段。中英文任务分别涉及中国和美国知识产权制度。以下为 [IPBench](https://huggingface.co/datasets/IPBench/IPBench) 的中文选择题，选项包含在指令文本中。
+
+```json
+{
+  "instruction": "请从A, B, C, D四个选项中选出题目对应的答案。\n\n外观设计专利权的保护范围以什么为准？\n\nA. 权利要求书内容\n\nB. 说明书附图\n\nC. 图片或照片中的外观设计\n\nD. 专利标识文字",
+  "input": "",
+  "output": "C",
+  "task": "1-7",
+  "language": "CH"
+}
+```
+
+- **主要贡献**：按任务选用对应评测脚本，区分法律规则适用和专利技术理解。总量包含两种语言。
+
+### SLARD
+
+- **数据结构**：本地 `data/candidate_setting1.json` 有 9,184 条候选记录，与论文摘要一致，上游 README 标为 9,183 条。查询集分为训练 1,978 条和测试 649 条。以下节选自本地 `data/candidate_setting1.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "clause_id": 2948,
+  "main_mean": "森林火灾预防与扑救条例宗旨。",
+  "clause_content": "为了有效预防和扑救森林火灾，保障人民生命财产安全，保护森林资源，维护生态安全，根据《中华人民共和国森林法》，制定本条例。",
+  "keywords": [
+    "总则"
+  ]
+}
+```
+
+- **评价方式**：从候选库检索下位条文所依据的上位法，按标注的相关条文评价检索排序。
+
+### ClaimGen-CN
+
+- **数据结构**：以原告陈述的事实与理由为输入，将诉讼请求按项列出。上游数据卡提供完整数据和测试划分。以下节选自 [ClaimGen-CN](https://huggingface.co/datasets/Josieeee/ClaimGen-CN) 测试集首条记录，缩写事实段并保留四项诉讼请求。
+
+```json
+{
+  "id": 1,
+  "cause": "合同纠纷",
+  "plaintiffFactSegment": "事实和理由：两被告因资金周转……",
+  "claims": [
+    "1、两被告归还原告借款本金850,500元",
+    "2、两被告支付逾期违约金(以850,500元为基数，从2018年10月3日起，按照月2%计算至实际清偿日)",
+    "3、两被告承担原告律师费用13,000元",
+    "4、诉讼费及保全费由被告负担。"
+  ]
+}
+```
+
+- **主要贡献**：把诉讼请求生成置于起诉环节，便于分别考察请求事项、金额和当事人关系。
+
+### LFPBench
+
+- **数据结构**：把证据、认定事实和裁判结果关联到同一案件。上游分别提供证据与事实标注文件。以下节选自本地 `extraction_evidence_annoy.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+[
+  {
+    "证据提交方": "原告",
+    "证据内容": "原告身份证复印件、被告身份证复印件。证明原、被告主体适格。"
+  }
+]
+```
+
+- **主要贡献**：在裁判结果预测之前检验模型从证据中认定事实的能力，区分证据采信与法律适用。
+
+### LJPIV
+
+- **数据结构**：CAIL 划分用于训练及同域测试，ELAM 和 LeCaRD 分别提供 500 和 80 条域外样本。以下节选自本地 `datasets/ljpiv-cail-test.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "92": {
+    "fact": {
+      "0": "上海市青浦区人民检察院指控：2015年8月21日上午11时许，被告人代某某在上海市青浦区某号上海某某实业有限公司内，因工作纠纷与被害人罗……",
+      "1": "经法医鉴定，被害人罗某某因外伤致右胸第2-4肋骨骨折，构成轻伤二级"
+    },
+    "charge": "故意伤害罪",
+    "crime_type": 2
+  }
+}
+```
+
+- **主要贡献**：在三阶层犯罪论框架下评估有罪与无罪判断，单独考察对无罪情形的识别能力。
+
+### LawReasoningBenchmark
+
+- **数据结构**：每案关联待证事实、证据与经验法则。论文统计包含 14,578 条证据与 16,414 条经验法则。以下节选自本地 `dataset/test/ALL/test_compre.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "id": 0,
+  "node": [
+    {
+      "node-id": "FR001",
+      "node-type": "Final_result",
+      "info": "被告人李某1故意非法剥夺他人生命，致一人死亡，其行为构成故意杀人罪。依法应予惩处。晋城市人民检察院指控被告人李某1犯故意杀人罪事实清楚，……"
+    }
+  ],
+  "relation": [
+    {
+      "relation-id": "ZDS0",
+      "from-id": "Evi0",
+      "to-id": "Inter0"
+    }
+  ]
+}
+```
+
+- **主要贡献**：将案情组织为层级推理结构，可以定位哪些证据通过何种经验法则支持某个待证事实。
+
+### LexNum
+
+- **数据结构**：经济补偿、工伤赔偿、交通事故赔偿的训练与测试数量分别为 1,795/450、774/194、395/99。训练按两个阶段的文件合计，经济补偿比论文表中少 1 条。以下节选自本地 `LexNum/ec_test.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "question": "叶某华在广西某某能源开发有限公司工作了11年4个月，2024年5月被告违法解除劳动合同，且未支付经济补偿。根据《劳动合同法》第四十六条和……",
+  "answer": 28704.0
+}
+```
+
+- **主要贡献**：将补偿规则选择与数值计算结合，便于分析适用程序和计算结果之间的关系。
+
+### CaseGen
+
+- **数据结构**：本地 `data/CaseGen.json` 按行存储，每案含起诉状、答辩状、证据、事件、事实、说理与判决七部分。以下节选自本地 `data/CaseGen.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "id": 178,
+  "title": "原告李某甲与被告廖某甲、第三人廖某乙合同纠纷一案一审民事判决书",
+  "fact": "根据当事人的陈述，经审查确认的证据及审理查明的事实，本院认定事实如下：\n1.原告李某甲与被告廖某甲、第三人廖某乙为姻亲关系，原告李某甲的……"
+}
+```
+
+- **评价方式**：按文书阶段分别比较生成文本与参考文本，上游提供 BLEU、ROUGE、BERTScore 评测脚本。
+
+### PatSnap Patent Bench
+
+- **数据结构**：翻译任务覆盖中英双向文本。查新检索和外观设计检索另有独立输入与参考结果，后两项数量为完整子集规模。以下节选自本地 `patent-translation/data/881_test.jsonl`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "pn": "CN109602277A",
+  "ipc": "A",
+  "content_cn": "智能冲泡机的蒸汽冲泡方法及智能冲泡机的蒸汽冲泡装置",
+  "content_en": "Steam brewing method for intelligent brewing machine and steam brewi……"
+}
+```
+
+- **评价方式**：检索任务提交候选专利排序，翻译任务关注术语、专利写作规范、幻觉和遗漏。各子任务分开报告。
+
+### MoZIP
+
+- **数据结构**：[IPQuiz](https://huggingface.co/datasets/BNNT/IPQuiz) 提供选择题，[IPQA](https://huggingface.co/datasets/BNNT/IPQA) 提供问答，[PatentMatch](https://huggingface.co/datasets/BNNT/PatentMatch) 提供中英专利摘要匹配。以下依次为三个官方数据集的样本。
+
+**IPQuiz** 的 `candidates` 是序列化后的 JSON 字符串。
+
+```json
+{
+  "language": "zh",
+  "candidates": "{\"A\": \"最先申请人\", \"B\": \"最先发明人\", \"C\": \"所有的申请人\", \"D\": \"所有的发明人\"}",
+  "answer": "A",
+  "problem": "两个以上的专利申请人分别就同样的发明创造在中国申请专利的，专利权授予（）"
+}
+```
+
+**IPQA** 将问题放在 `instruction` 中。
+
+```json
+{
+  "instruction": "专利申请过程中还需要收取其他什么费用吗？",
+  "input": "",
+  "output": "不需要，除非你要做主动变更和加快审查等涉及收费的手续。"
+}
+```
+
+**PatentMatch** 在指令中给出专利摘要和候选项，以下省略长文本。
+
+```json
+{
+  "instruction": "Please select the most similar patent number from A, B, C and D. Which number is?\nA ……",
+  "input": "",
+  "output": "B"
+}
+```
+
+- **主要贡献**：同时考察知识产权规则与跨语言专利理解。配套训练语料见 [MoZi IP Instructions](#mozi-ip-instructions)。
+
+### LawFactsQA-TW
+
+- **数据结构**：同一咨询问题提供英文和中文表述、对应法规条文及参考答案。以下节选自本地 `data/LawFact_QA_HumanLabeled.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "query_en": "Are foreign nationals who hold permanent residency or have naturaliz……",
+  "query_tw": "取得永久居留外國人或歸化取得我國國籍之外國人，是否不須申請工作許可？",
+  "case_id": 0,
+  "reference_law_id": [
+    "1187#4"
+  ]
+}
+```
+
+- **评价方式**：利用平行查询比较不同语言下能否检索到同一条法律依据。
+
+### LeCaRD
+
+- **数据结构**：查询案件与候选裁判分开保存，标注文件通过文书编号关联两者。以下节选自本地 `data/query/query.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "path": "15498bd4-2f34-47c2-b4e8-257e4e8822fb/06362ea027e4ca96b82e5aafed154be……",
+  "ridx": 706,
+  "q": "2011年秋天至2012年10月份，被告人张某某、王某某、雷某某、周某某、龙某某、李某某、牛某某分别结伙驾车携带钢筋钳、砍刀、消防枪等工……",
+  "crime": [
+    "盗窃罪"
+  ]
+}
+```
+
+- **主要贡献**：对候选案例进行相关性排序。扩展版本见 [LeCaRDv2](#lecardv2)，两个版本的候选池及标注口径需分开使用。
+
+### CAIL 系列
+
+- **数据结构**：2018 年数据以案情和裁判标签为核心。2019 年 [CJRC](https://github.com/iFlytekJudiciary/CAIL2019_CJRC) 提供司法阅读理解。各届数据与评分程序见[赛事组织](https://github.com/china-ai-law-challenge)。以下节选自官方 [CAIL2018](https://huggingface.co/datasets/china-ai-law-challenge/cail2018) 的 `exercise_contest_test` 划分。这里的法条号和罪名与竞赛提交时使用的编号不同。
+
+```json
+{
+  "fact": "公诉机关指控：2016年3月28日20时许，被告人颜某在本市洪山区马湖新村足球场马路边捡拾到被害人谢某的VI……",
+  "relevant_articles": [
+    264
+  ],
+  "accusation": [
+    "盗窃"
+  ],
+  "punish_of_money": 1000.0,
+  "criminals": [
+    "颜某"
+  ],
+  "death_penalty": false,
+  "imprisonment": 4.0,
+  "life_imprisonment": false
+}
+```
+
+本地 `c++_sample/predictor/result.txt` 的第一项预测格式如下。两个数组按 `accu.txt` 和 `law.txt` 从 1 开始编号，示例与上面的案件无对应关系。
+
+```json
+{
+  "accusation": [
+    1,
+    2,
+    3
+  ],
+  "imprisonment": 5,
+  "articles": [
+    5,
+    7,
+    9
+  ]
+}
+```
+
+- **评价方式**：2025 年[法律数值计算](https://github.com/china-ai-law-challenge/CAIL2025/tree/main/flszjs)要求同时回答数值和法条，[司法主观题](https://github.com/china-ai-law-challenge/CAIL2025/tree/main/sfzgtks)提供参考答案及评分点。论文和本地子模块对应 2018 年，后续赛道独立发布。
+
+## Legal Training Datasets
+
+> 表格较宽，窄屏下可左右滚动查看。
+
+<table>
+  <thead>
+    <tr>
+      <th width="140" align="left">Project / Dataset</th>
+      <th width="100" align="left">Region</th>
+      <th width="210" align="left">Paper title</th>
+      <th width="100" align="left">Links</th>
+      <th width="230" align="left">Data size<br>（examples; tasks/files）</th>
+      <th width="280" align="left">任务类型</th>
+      <th width="190" align="left">法律领域</th>
+      <th width="160" align="left">License</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr valign="top">
+      <td>DISC-LawLLM</td>
+      <td>China /<br> Chinese</td>
+      <td>DISC-LawLLM:<br>Fine-tuning Large Language<br>Models for Intelligent Legal<br>Services</td>
+      <td><a href="https://github.com/FudanDISC/DISC-LawLLM">GitHub</a>,<br> <a href="https://huggingface.co/datasets/ShengbinYue/DISC-Law-SFT">Dataset</a></td>
+      <td>本⁠地 4 个 SFT 文⁠件，分⁠别⁠为 166,758 / 79,692 / 16,000 / 23,331 条；<br>另⁠含⁠评⁠测⁠集</td>
+      <td>指⁠令⁠微⁠调；<br>法⁠律⁠问⁠答；<br>知⁠识⁠增⁠强；<br>配⁠套⁠法⁠律⁠评⁠测</td>
+      <td>综⁠合</td>
+      <td>代⁠码：<a href="https://github.com/FudanDISC/DISC-LawLLM/blob/HEAD/LICENSE">Apache-2.0</a>；<br>SFT 数⁠据：<a href="https://huggingface.co/datasets/ShengbinYue/DISC-Law-SFT/blob/main/README.md">Apache-2.0</a></td>
+    </tr>
+    <tr valign="top">
+      <td>LAW-GPT</td>
+      <td>China /<br> Chinese</td>
+      <td>-</td>
+      <td><a href="https://github.com/LiuHC0428/LAW-GPT">GitHub</a></td>
+      <td>本⁠地⁠清⁠洗⁠问⁠答 51,585 条；<br>带⁠法⁠律⁠依⁠据⁠问⁠答 92,373 条</td>
+      <td>法⁠律⁠问⁠答⁠训⁠练；<br>法⁠条⁠支⁠撑⁠回⁠答；<br>检⁠索⁠增⁠强</td>
+      <td>综⁠合</td>
+      <td>-</td>
+    </tr>
+    <tr valign="top">
+      <td>LawInstruct</td>
+      <td>Multiple jurisdictions /<br> Multilingual</td>
+      <td>FLawN-T5:<br>An Empirical Examination of<br>Effective Instruction-Tuning<br>Data Mixtures for Legal<br>Reasoning</td>
+      <td><a href="https://github.com/JoelNiklaus/LawInstruct">GitHub</a>,<br> <a href="https://github.com/JoelNiklaus/LawInstruct#setup">Data setup</a>（原始数据入口当前返回 401）</td>
+      <td>本⁠地⁠为⁠数⁠据⁠构⁠建⁠代⁠码⁠与⁠指⁠令⁠模⁠板；<br>未⁠核⁠实⁠完⁠整⁠生⁠成⁠数⁠据⁠规⁠模</td>
+      <td>多⁠语⁠言⁠法⁠律⁠指⁠令⁠数⁠据⁠构⁠建；<br>问⁠答、<br>分⁠类、<br>摘⁠要⁠等⁠任⁠务⁠转⁠换</td>
+      <td>多⁠法⁠域；<br>综⁠合</td>
+      <td>-</td>
+    </tr>
+    <tr valign="top">
+      <td>MoZi IP Instructions</td>
+      <td>Multilingual /<br> incl. Chinese</td>
+      <td>-</td>
+      <td><a href="https://github.com/AI-for-Science/MoZi">GitHub</a>,<br> <a href="https://huggingface.co/datasets/BNNT/mozi_IP_instructions">Dataset</a></td>
+      <td>5 个 JSON 文件</td>
+      <td>指令微调；<br>多轮对话</td>
+      <td>知识产权</td>
+      <td><a href="https://huggingface.co/datasets/BNNT/mozi_IP_instructions">数据：Apache-2.0</a></td>
+    </tr>
+    <tr valign="top">
+      <td>Lawyer LLaMA</td>
+      <td>China /<br> Chinese</td>
+      <td><em>Lawyer LLaMA Technical Report</em></td>
+      <td><a href="https://github.com/AndrewZhe/lawyer-llama">GitHub</a>,<br> <a href="https://arxiv.org/abs/2305.15062">Paper</a></td>
+      <td>8 个文件；含 476 条法条多轮咨询样本</td>
+      <td>法考指令；<br>多轮咨询</td>
+      <td>综合</td>
+      <td><a href="https://github.com/AndrewZhe/lawyer-llama/blob/HEAD/LICENSE">仓库：Apache-2.0</a></td>
+    </tr>
+  </tbody>
+</table>
+
 ### DISC-LawLLM
 
 - **数据结构**：以下为 `train_data/DISC-Law-SFT-Triplet-QA-released.jsonl` 中的一条实际记录（节选）；长文本以“……（后文省略）”标出，重复列表仅展示部分元素，保留原字段名、类型及嵌套结构。
@@ -1520,23 +2394,56 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
 
 ### LawInstruct
 
-- **数据结构**：本地没有完整生成数据，以下是依据 `abstract_dataset.py` 中 `DataPoint` 定义编写的格式示例，内容为演示，不是原始数据样本；任务类型和法域值遵循 `enums.py`。
+- **数据结构**：本地子模块提供构建代码。以下节选自官方 [CAIL2022 选择题分片](https://huggingface.co/datasets/lawinstruct/lawinstruct/blob/main/data/CAIL2022-cail_2022_mc-train-0.jsonl.xz) 首条记录，省略部分元数据和题面。指令语言与题目、答案语言分别标注。
 
 ```json
 {
-  "instruction_language": "en",
-  "prompt_language": "en",
-  "answer_language": "en",
-  "instructions": "Identify the parties named in the following contract clause.",
-  "prompt": "This agreement is made between Alpha Ltd. and Beta Ltd.",
-  "answer": "Alpha Ltd.; Beta Ltd.",
-  "task_type": "QUESTION_ANSWERING",
-  "jurisdiction": "UNKNOWN",
-  "subset": "illustrative_example"
+  "dataset_name": "CAIL2022",
+  "subset_name": "cail_2022_mc",
+  "instruction_language": "pt",
+  "prompt_language": "zh",
+  "answer_language": "zh",
+  "jurisdiction": "CHINA",
+  "task_type": "MULTIPLE_CHOICE",
+  "instruction": "Use a lei chinesa para responder a essas perguntas de múltipla escolha. Escolha o melhor contra-argumento para o argumento do requerente.",
+  "prompt": "Plaintiff's Argument:现要求追究被告人刑事责任的同时，由其赔偿我医疗费185823元、住院期间误工费50616元（63天×832元……",
+  "answer": "Best counter-argument: (d)"
 }
 ```
 
 - **主要贡献**：提供多语言、多法域法律指令数据的构建流程，将不同来源的法律任务转换为统一的指令—输入—回答格式，并保留任务类型、语言和法域信息。
+
+### MoZi IP Instructions
+
+- **数据结构**：数据卡按多语言指令、中文指令、中文改写、中文法条、多轮对话分为五个文件。以下节选自 [MoZi IP Instructions](https://huggingface.co/datasets/BNNT/mozi_IP_instructions) 的单轮指令样本，回答已截断。
+
+```json
+{
+  "instruction": "如何向欧洲专利局缴纳专利费用？",
+  "input": "",
+  "output": "根据《欧洲专利公约》《欧洲专利公约实施细则》及欧洲专利局《关于费用的细则》等的规定，欧洲专利在授权前的程序大致可以分……"
+}
+```
+
+- **主要贡献**：与 [MoZIP](#mozip) 共用 [MoZi 子模块](legal_benchmarks/MoZi/)。训练指令和评测集分别发布，使用时应检查样本重合。
+
+### Lawyer LLaMA
+
+- **数据结构**：上游按法考、法律咨询及是否附带法条区分训练文件。476 条仅指 legal_counsel_multi_turn_with_article_v2.json。以下节选自本地 `data/legal_counsel_multi_turn_with_article_v2.json`，仅展示部分字段，长文本及列表已截断。
+
+```json
+{
+  "query": "如果夫妻一方因为赌博而离婚，可否让其净身出户",
+  "laws": [
+    "《民法典》第一千零九十二条：夫妻一方隐藏、转移、变卖、毁损、挥霍夫妻共同财产，或者伪造夫妻共同债务企图侵占另一方财产的，在离婚分割夫妻共……"
+  ],
+  "history": [
+    "[客户] 如果夫妻一方因为赌博而离婚，可否让其净身出户"
+  ]
+}
+```
+
+- **主要贡献**：提供以法条为依据的多轮咨询示例，并展示不同版本的指令构建方式。技术报告介绍模型，具体数据以仓库版本为准。
 
 ## Legal Resources & Skills
 
@@ -1570,6 +2477,14 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
       <td>法⁠律⁠检⁠索、<br>事⁠实⁠处⁠理、<br>解⁠释、<br>推⁠理、<br>论⁠证、<br>风⁠险⁠评⁠估⁠及⁠文⁠书⁠管⁠理</td>
       <td><a href="https://github.com/THUYRan/Legal-Skills-Chinese/blob/HEAD/README.md">CC BY-NC-ND 4.0</a></td>
     </tr>
+    <tr valign="top">
+      <td>香港法例目录</td>
+      <td>China (Hong Kong) /<br> 繁中、英文</td>
+      <td><a href="https://data.gov.hk/en-data/dataset/hk-doj-hkel-list-of-legislation-current">现行</a>,<br> <a href="https://data.gov.hk/en-data/dataset/hk-doj-hkel-list-of-legislation-past">历史</a></td>
+      <td>官方法例索引</td>
+      <td>现行及历史法例清单，按版本核对法例信息</td>
+      <td>-</td>
+    </tr>
   </tbody>
 </table>
 
@@ -1577,9 +2492,38 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
 
 收集法律法规、部门规章、案例等法律材料，并提供章节处理及数据整理脚本。详见[上游项目说明](https://github.com/LawRefBook/Laws#readme)。
 
+- **数据结构**：以下节选自本地 `民法典/合同编.md`，保留原有标题层级、日期及正文分隔标记。
+
+```markdown
+ # 中华人民共和国民法典
+
+ # 合同编
+
+2020年5月28日 第十三届全国人民代表大会第三次会议通过
+
+2021年1月1日 施行
+
+<!-- INFO END -->
+
+ ## 第一分编 通则
+
+ ### 第一章 一般规定
+
+第四百六十三条 本编调整因合同产生的民事关系。
+```
+
 ### Legal-Skills-Chinese
 
-- **数据结构**：
+- **数据结构**：本地每个技能目录以 `SKILL.md` 描述触发条件和执行流程。以下是 `skills/legal-article-retrieval/SKILL.md` 的文件头。
+
+```yaml
+---
+name: legal-article-retrieval
+description: 生成标准化法律检索报告，适用于案例检索、法条检索、类案分析等法律研究场景。当用户需要进行行业或专业分析、预测裁判结果、复核法律依据的有效性、确认请求、抗辩主张的法律依据、分析司法实践倾向等任务时使用。支持诉讼方案评估、庭审准备、合规审查、法律培训等各类法律实务场景。
+---
+```
+
+以下 JSON 汇总技能分类和示例章节。
 
 ```json
 {
@@ -1636,6 +2580,38 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
 
 - **主要贡献**：提供 38 个由法律专业人员编写和验证的中文法律技能，覆盖检索、事实处理、解释、推理、论证、风险评估及文书事务。
 
+### 香港法例目录
+
+- **数据结构**：香港律政司分别发布现行及过往版本法例清单，提供繁体中文和英文入口。以下节选自[现行法例繁体中文 JSON](https://resource.data.one.gov.hk/doj/data/hkel_list_c_all_zh-Hant.json)，仅保留首章及其一个版本的部分字段。
+
+```json
+{
+  "lang": "zh-Hant",
+  "pointOfTime": "c",
+  "Chapter": [
+    {
+      "CapNo": "1",
+      "CapNoDisplay": "第1章",
+      "ChapterTitleTraditionalChinese": "《釋義及通則條例》",
+      "Version": [
+        {
+          "VersionDate": {
+            "isCurrentVersion": true,
+            "isPencilMarked": false,
+            "statusCategory": "InEffect",
+            "statusCode": "1",
+            "value": "2026-07-31T00:00:00"
+          },
+          "FileName": "cap_1_20260731000000_zh-Hant_c.xml"
+        }
+      ]
+    }
+  ]
+}
+```
+
+- **主要贡献**：可按版本定位法例，适合核对检索语料的时间范围。目录本身不包含全部法例正文。
+
 ## General Observations
 
 - 现有 legal agent benchmark 正从静态问答转向咨询、文书起草、庭审模拟、类案检索和裁判生成等流程性任务，但不少工作仍主要评估最终输出，尚未完整覆盖 agent 的多轮决策、状态更新和工具使用过程。
@@ -1643,7 +2619,7 @@ License 列依据项目许可证文件及 README 声明填写；`-` 表示未找
 - 评价方式仍是核心瓶颈：封闭式任务可以使用 Accuracy、F1、ROUGE、法条匹配等客观指标；开放式咨询、文书写作、庭审互动和裁判说理则更多依赖 LLM judge 或人工 rubric，评分稳定性、专家一致性和过程/结果分数聚合仍需进一步验证。
 - 中文legal agent benchmark的Harness 设计不成熟。许多 benchmark 提供了任务数据、prompt、rubric 或评价脚本，但缺少统一定义的可观察状态、工具接口、角色交互协议、过程日志、失败条件和分数聚合机制，因此可复现性和跨模型公平比较仍受限制。可参考 [τ-Bench 论文](https://arxiv.org/abs/2406.12045) 中的 `pass^k` 可靠性指标：在同一任务和相同初始状态下重复运行 agent，并统计多次尝试全部成功的任务比例，从而补充单次准确率无法反映的稳定性和可复现性。
 - 真正贴近法律工作的 agent benchmark 应覆盖事实调查、证据管理、客户沟通、诉讼策略、期限管理、文书迭代、检索引用、伦理边界和可追溯解释，而不仅是最终答案质量。
-- 注：Reference 中的法律评测虽然不是严格 agent benchmark，但可作为 agent 能力模块的来源：LegalBench、LawBench、LexEval 和 LAiW 补基础法律知识与推理，JuDGE 补裁判文书生成和法条/类案检索，LegalBench-RAG 补证据定位和 grounded answer。
+- 注：Legal Benchmarks 中的法律评测虽然不是严格 agent benchmark，但可作为 agent 能力模块的来源：LegalBench、LawBench、LexEval 和 LAiW 补基础法律知识与推理，JuDGE 补裁判文书生成和法条/类案检索，LegalBench-RAG 补证据定位和 grounded answer。
 
 ## License
 
