@@ -1,5 +1,6 @@
 const dates = projects.map(p => p.history);
 const data = projects.map(p => [p.name, p.region, p.paper, p.sources, p.size, p.tasks, p.field, p.license, p.links, p.body]);
+document.getElementById('project-total').textContent = projects.length;
 const ids = projects.map((_, i) => i);
 const group = i => projects[i].category;
 const names=['全部资源','智能体评测','法律评测','训练数据','资源与技能'],colors=[null,['#007865','#def4ed'],['#315fc3','#e7effe'],['#7954b4','#f1eafb'],['#9b5e23','#fff0d9']];
@@ -10,7 +11,7 @@ const langs=s=>[/Chinese|繁中/.test(s)?'中文':'',/English|英文/.test(s)?'�
 const slugs=data.map(d=>d[0].toLowerCase().replaceAll('/','').replaceAll(' ','-'));
 const more=['','关注任务过程。例如律师模型需要与当事人多轮沟通，主动追问缺失的事实。','按原始任务给定材料和目标。例如根据起诉事实生成诉讼请求，或从候选案例中检索类案。','按训练用途收录。部分项目同时提供测试数据，训练前应核对数据来源和划分。','收录可查询的法律资料和可复用的工作流程。数据更新时间与使用条件以上游说明为准。'];
 const yearOf=r=>r.date.slice(0,4)||r.status||'—';
-[...new Set(dates.map(yearOf))].sort((a,b)=>a=='持续更新'?1:b=='持续更新'?-1:b.localeCompare(a)).forEach(y=>yr.add(new Option(y,y)));
+[...new Set(dates.map(yearOf).filter(y=>y!=='—'))].sort((a,b)=>a=='持续更新'?1:b=='持续更新'?-1:b.localeCompare(a)).forEach(y=>yr.add(new Option(y,y)));
 // Keep the select elements as the source of options and filter state.
 const pickers = [...document.querySelectorAll('.filters select')].map(select => {
   const menu = document.createElement('details');
@@ -52,10 +53,17 @@ document.addEventListener('pointerdown', e => {
     if (!menu.contains(e.target)) menu.open = false;
   }
 });
-how.onclick=()=>openPanel('<h2>年份说明</h2><p>发布年份取自项目公告或论文首版记录。缺少这些记录时，采用正式出版、数据上传或版本发布的年份。详情页列出具体日期和来源。</p><p>香港法例目录每周更新，首发年份未确认，标为“持续更新”，按发布年份排序时列在末尾。</p><p>选择“最近收录”时，列表显示项目首次在仓库 README 中独立列出的年份。年份筛选仍按发布年份生效。</p>');
+how.onclick=()=>openPanel('<h2>年份说明</h2><p>发布年份取自项目公告或论文首版记录。缺少这些记录时，采用正式出版、数据上传或版本发布的年份。详情页列出具体日期和来源。</p><p>未核实发布年份的项目以“—”表示。香港法例目录每周更新，首发年份未确认，标为“持续更新”，按发布年份排序时列在末尾。</p><p>选择“最近收录”时，列表显示项目首次在仓库 README 中独立列出的年份。年份筛选仍按发布年份生效。</p>');
 function datePanel(i){
-const r=dates[i],link=(t,u)=>'<a href="'+u+'">'+t+' ↗</a>';
-return '<div class="timebox"><p><b>'+(r.status?'更新状态':r.ref?'参考日期':'发布记录')+'</b>'+(r.date||yearOf(r))+'　'+link(r.kind,r.url)+'</p>'+(r.venue?'<p><b>正式发表</b>'+link(r.venue,r.pub)+'</p>':'')+'<p><b>仓库收录</b>'+link(r.added,r.commit)+'</p>'+(r.note?'<div><small>'+r.note+'</small></div>':'')+r.other.map(x=>'<div>'+link(...x)+'</div>').join('')+'</div>'
+  const r = dates[i];
+  const link = (text,url) => '<a href="'+url+'">'+escapeText(text)+' ↗</a>';
+  const label = r.status ? '更新状态' : r.ref ? '参考日期' : '发布记录';
+  return '<div class="timebox"><p><b>'+label+'</b>'+(r.date || yearOf(r))+
+    (r.url ? '　'+link(r.kind,r.url) : '')+'</p>'+
+    (r.venue ? '<p><b>正式发表</b>'+link(r.venue,r.pub)+'</p>' : '')+
+    (r.added ? '<p><b>仓库收录</b>'+link(r.added,r.commit)+'</p>' : '')+
+    (r.note ? '<div><small>'+escapeText(r.note)+'</small></div>' : '')+
+    (r.other || []).map(x=>'<div>'+link(...x)+'</div>').join('')+'</div>';
 }
 function jump(k){category=k;q.value=lang.value=yr.value='';render();document.getElementById('catalog').scrollIntoView()}
 document.querySelector('.guide').innerHTML=names.slice(1).map((n,j)=>{let k=j+1;return '<button onclick="jump('+k+')" style="--ink:'+colors[k][0]+';--wash:'+colors[k][1]+'"><span><strong>'+['','法律智能体评测','法律评测','法律训练数据','法律资源与技能'][k]+'</strong><small>'+['','多轮交互、工具调用与多智能体协作','法律知识、推理、检索与文书生成','指令微调、法律问答与多轮对话','法律知识库、法例目录与智能体技能'][k]+'</small></span><b>'+ids.filter(i=>group(i)==k).length+'</b></button>'}).join('');
@@ -101,7 +109,7 @@ return (sortBy.value=='old'?1:-1)*x.date.localeCompare(y.date)||alpha
 });
 const added=sortBy.value=='add';
 count.textContent='共 '+matches.length+' 个项目';note.textContent=more[category];
-grid.innerHTML=matches.length?'<div class="headrow"><span>项目名称</span><span>'+(added?'收录年份':'发布年份')+'</span><span>评测任务与数据内容</span><span>资源类型</span><span>语言</span></div>'+matches.map(i=>{let r=dates[i],when=added?r.added.slice(0,4):yearOf(r),d=data[i],k=group(i),ls=langs(d[1]),l=ls.length==3?'中英双语':ls.join(' / ');
+grid.innerHTML=matches.length?'<div class="headrow"><span>项目名称</span><span>'+(added?'收录年份':'发布年份')+'</span><span>评测任务与数据内容</span><span>资源类型</span><span>语言</span></div>'+matches.map(i=>{let r=dates[i],when=added?(r.added.slice(0,4)||'—'):yearOf(r),d=data[i],k=group(i),ls=langs(d[1]),l=ls.length==3?'中英双语':ls.join(' / ');
 return '<button class="card" style="--ink:'+colors[k][0]+'" onclick="showItem('+i+')"><span class="name">'+escapeText(d[0])+'</span><span class="when">'+when+'</span><span class="desc">'+escapeText(d[5])+'</span><span class="tag">'+names[k]+'</span><span class="lang">'+l+'</span>'+icon('M9 5l7 7-7 7')+'</button>'}).join(''):'<button style="padding:30px" onclick="jump(0)">未找到匹配项目，清除筛选</button>'
 }
 function openPanel(html){detail.innerHTML=html;detail.querySelectorAll('a').forEach(a=>{if(a.hash&&a.getAttribute('href').startsWith('#'))a.onclick=e=>{e.preventDefault();let i=slugs.indexOf(decodeURIComponent(a.hash.slice(1)));if(i>=0)showItem(i)};else{a.target='_blank';a.rel='noopener'}});if(!panel.open)panel.showModal();panel.scrollTop=0}
@@ -109,6 +117,7 @@ function regionBadges(value) {
   const [region, language] = value.split(' / ');
   const pin = icon('M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0');
   const translate = icon('M2 5h12 M8 2v3 M12 5Q10 14 3 17 M5 9l6 6 M12 22l5-12 5 12 M14 18h6');
+  if (!language) return '<p class="region-badges"><b>地区与语言</b><span>'+pin+value+'</span></p>';
   const place = region === 'Multilingual' ? '' : '<span>'+pin+region+'</span>';
   const text = place ? language : value;
   return '<p class="region-badges"><b>地区与语言</b>'+place+'<span>'+translate+text+'</span></p>';

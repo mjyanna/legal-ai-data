@@ -1,0 +1,795 @@
+{
+  "LegalAgentBench": {
+    "history": {
+      "date": "2024-12-23",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2412.17259v1",
+      "venue": "ACL 2025",
+      "pub": "https://aclanthology.org/2025.acl-long.116/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "法律信息检索、 工具调用、 多跳法律推理、 法律问答、 法律写作",
+    "display_tasks": "1 至 5 跳法律推理、法律写作"
+  },
+  "J1-Bench / J1-Eval": {
+    "history": {
+      "date": "2025-07-05",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2507.04037v1",
+      "venue": "ACL 2026",
+      "pub": "https://aclanthology.org/2026.acl-long.471/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "法律知识问答、 法律咨询、 起诉状生成、 答辩状生成、 民事庭审交互、 刑事庭审交互",
+    "display_tasks": "法律知识问答、法律咨询、起诉状生成、答辩状生成、民事庭审交互、刑事庭审交互"
+  },
+  "MASER / MILE": {
+    "history": {
+      "date": "2025-02-08",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2502.06882v1",
+      "venue": "Findings of NAACL 2025",
+      "pub": "https://aclanthology.org/2025.findings-naacl.365/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "多轮法律咨询、 客户事实询问、 事实澄清、 起诉状生成、 诉讼请求/事实理由/证据整理",
+    "display_tasks": "多轮法律咨询、案件事实澄清、起诉状生成"
+  },
+  "LEGALWORLD / LongJud-Bench": {
+    "history": {
+      "date": "2026-06-17",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2606.18728v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "法律咨询、 文书起草、 一审庭审、 上诉判断、 上诉文书起草、 二审庭审",
+    "display_tasks": "法律咨询、诉讼文书起草、一审庭审、上诉决策、上诉文书起草、二审庭审"
+  },
+  "DLawBench": {
+    "history": {
+      "date": "2026-06-11",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2606.13931v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "多轮法律咨询、 追问与事实调查、 争议事实澄清、 法律问题识别、 法律 memo 生成",
+    "display_tasks": "当事人访谈、争议事实调查、法律问题识别、法律备忘录撰写"
+  },
+  "SimuCourt / AgentsCourt": {
+    "history": {
+      "date": "2024-03-05",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2403.02959v1",
+      "venue": "Findings of EMNLP 2024",
+      "pub": "https://aclanthology.org/2024.findings-emnlp.549/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "庭审辩论模拟、 事实认定、 法律知识运用、 司法决策、 罪名/案由预测、 刑期和罚金预测",
+    "display_tasks": "庭审辩论模拟、事实认定、法律适用、裁判预测"
+  },
+  "Harvey LAB": {
+    "history": {
+      "date": "2026-05-06",
+      "kind": "Harvey 发布公告",
+      "url": "https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "合同审查、 条款提取、 尽职调查、 法律研究、 备忘录生成、 文件比较、 交易文书起草、 诉讼/监管任务处理",
+    "display_tasks": "合同审查、条款提取、尽职调查、法律研究、备忘录撰写、文件比对、交易文书起草等"
+  },
+  "SimCourt": {
+    "history": {
+      "date": "2025-08-24",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2508.17322v1",
+      "venue": "Findings of ACL 2026",
+      "pub": "https://aclanthology.org/2026.findings-acl.411/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "庭审模拟； 裁判预测",
+    "display_tasks": "刑事庭审模拟、庭审过程评价、刑期预测、缓刑预测、罚金预测"
+  },
+  "Civil Court": {
+    "history": {
+      "date": "2026-06-08",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2606.09632v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "多轮庭审； 法条检索； 民事裁判",
+    "display_tasks": "民事庭审模拟、法条检索、民事裁判"
+  },
+  "LeCoDe": {
+    "history": {
+      "date": "2025-05-26",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2505.19667v1",
+      "venue": "ACL 2026",
+      "pub": "https://aclanthology.org/2026.acl-long.1667/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "事实澄清； 法律建议",
+    "display_tasks": "法律咨询中的事实澄清与法律建议生成"
+  },
+  "PLawBench": {
+    "history": {
+      "date": "2026-01-23",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2601.16669v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "案例分析； 法律咨询； 起诉状与答辩状起草",
+    "display_tasks": "公众法律咨询、实务案例分析、法律文书起草（起诉状、答辩状）"
+  },
+  "LegalBench": {
+    "history": {
+      "date": "2022-09-13",
+      "kind": "原型论文 arXiv v1",
+      "url": "https://arxiv.org/abs/2209.06120v1",
+      "venue": "NeurIPS 2023",
+      "pub": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/89e44582fd28ddfea1ea4dcb0ebbf4b0-Abstract-Datasets_and_Benchmarks.html",
+      "note": "采用原型论文首版。完整基准论文于 2023-08-20 提交，目录中的任务量对应后续版本。",
+      "other": [
+        [
+          "完整基准论文",
+          "https://arxiv.org/abs/2308.11462v1"
+        ]
+      ],
+      "ref": false
+    },
+    "original_tasks": "合同理解； 法律推理； 判例、 隐私政策与法律规则任务",
+    "display_tasks": "争点识别、规则回忆、规则适用、规则结论、法律解释、修辞理解"
+  },
+  "LawBench": {
+    "history": {
+      "date": "2023-09-28",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2309.16289v1",
+      "venue": "EMNLP 2024",
+      "pub": "https://aclanthology.org/2024.emnlp-main.452/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "法律知识记忆； 法律理解； 法律推理； 法律应用",
+    "display_tasks": "法律知识记忆、法律知识理解、法律知识应用（20 项任务）"
+  },
+  "LexEval": {
+    "history": {
+      "date": "2024-09-30",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2409.20288v1",
+      "venue": "NeurIPS 2024",
+      "pub": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/2cb40fc022ca7bdc1a9a78b793661284-Abstract-Datasets_and_Benchmarks_Track.html",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "法律记忆； 法律理解； 逻辑推理； 法律辨别； 法律生成； 法律伦理",
+    "display_tasks": "法律记忆、理解、逻辑推理、辨别、生成、伦理（LexCog 六项能力）"
+  },
+  "LAiW": {
+    "history": {
+      "date": "2023-10-08",
+      "kind": "首阶段评测系统发布",
+      "url": "https://github.com/Dai-shen/LAiW#readme",
+      "venue": "COLING 2025",
+      "pub": "https://aclanthology.org/2025.coling-main.716/",
+      "note": "14 项基础任务测试数据于 2024-01-02 开放。",
+      "other": [
+        [
+          "arXiv v1 提交 2023-10-09",
+          "https://arxiv.org/abs/2310.05620v1"
+        ]
+      ],
+      "ref": false
+    },
+    "original_tasks": "基础信息检索； 法律原则推理； 法律高级应用",
+    "display_tasks": "基础信息检索、法律基础推理、法律高级应用"
+  },
+  "UCL-Bench": {
+    "history": {
+      "date": "2025-04",
+      "kind": "论文集出版月",
+      "url": "https://aclanthology.org/2025.findings-naacl.444/",
+      "venue": "Findings of NAACL 2025",
+      "pub": "https://aclanthology.org/2025.findings-naacl.444/",
+      "note": "早期仓库已有相关内容，提交时间不能证明当时已公开。当前用出版时间作参考。",
+      "other": [
+        [
+          "2024-11-27 仓库含数据目录",
+          "https://github.com/wittenberg11/UCL-bench/commit/e5f20596e05eace867b153e5cadbd36ca9319c78"
+        ]
+      ],
+      "ref": true
+    },
+    "original_tasks": "用户模拟； 法律咨询； 罪名/法条预测； 文书与案件任务",
+    "display_tasks": "罪名与法条预测、赔偿计算、争议焦点识别、诉讼策略生成、文书生成与校对、法律咨询等"
+  },
+  "JuDGE": {
+    "history": {
+      "date": "2025-03-18",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2503.14258v1",
+      "venue": "SIGIR 2025（作者标注）",
+      "pub": "https://github.com/oneal2000/JuDGE",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "裁判文书生成； 法律说理； 裁判结果预测； 类案/法条检索",
+    "display_tasks": "裁判文书生成、类案检索、法条检索"
+  },
+  "LegalBench-RAG": {
+    "history": {
+      "date": "2024-08-19",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2408.10343v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "检索问答； 证据片段定位； 基于引用的答案生成",
+    "display_tasks": "法律文档检索、相关原文片段定位"
+  },
+  "LEVEN": {
+    "history": {
+      "date": "2022-03-16",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2203.08556v1",
+      "venue": "Findings of ACL 2022",
+      "pub": "https://aclanthology.org/2022.findings-acl.17/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "法律事件检测； 事件触发词识别",
+    "display_tasks": "法律事件检测（LED）、事件触发词识别"
+  },
+  "LawShift": {
+    "history": {
+      "date": "2025-05-16",
+      "kind": "官方数据上传",
+      "url": "https://huggingface.co/datasets/triangularPeach/LawShift/commit/b0624aee1d410641585555ab1ff5fc5ca38c5104",
+      "venue": "NeurIPS 2025",
+      "pub": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/adf82a0a1d52d93961476458b9566a2b-Abstract-Datasets_and_Benchmarks_Track.html",
+      "note": "作者上传 154 个文件。上传记录不能证明当日的访问权限。",
+      "other": [],
+      "ref": true
+    },
+    "original_tasks": "法条变动下的罪名、 法条及刑期预测",
+    "display_tasks": "法条修订前后的罪名预测、法条预测、刑期预测"
+  },
+  "MUSER": {
+    "history": {
+      "date": "2023-10-24",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2310.15602v1",
+      "venue": "CIKM 2023",
+      "pub": "https://github.com/THUlawtech/MUSER",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "类案检索； 法律要素预测",
+    "display_tasks": "法律要素预测、多视角民事类案检索"
+  },
+  "LeCaRDv2": {
+    "history": {
+      "date": "2024-07-11",
+      "kind": "出版社在线出版日",
+      "url": "https://doi.org/10.1145/3626772.3657887",
+      "venue": "SIGIR 2024",
+      "pub": "https://doi.org/10.1145/3626772.3657887",
+      "note": "早期仓库已有相关内容，提交时间不能证明当时已公开。当前用出版时间作参考。",
+      "other": [
+        [
+          "2023-02-28 已有查询与标注",
+          "https://github.com/THUIR/LeCaRDv2/commit/042c01dcae976d5a128b4ba123ad20e8a0eb6e8a"
+        ]
+      ],
+      "ref": true
+    },
+    "original_tasks": "类案检索； 相关性排序",
+    "display_tasks": "刑事类案检索与相关性排序"
+  },
+  "LexChain": {
+    "history": {
+      "date": "2026-03-14",
+      "kind": "出版社在线出版日",
+      "url": "https://doi.org/10.1609/aaai.v40i42.40906",
+      "venue": "AAAI 2026",
+      "pub": "https://doi.org/10.1609/aaai.v40i42.40906",
+      "note": "早期仓库已有相关内容，提交时间不能证明当时已公开。当前用出版时间作参考。",
+      "other": [
+        [
+          "2026-01-06 更新数据链接",
+          "https://github.com/thunlp/LexChain/commit/6b2e037f3f743fea8dd24b7a416ad92f0558f275"
+        ]
+      ],
+      "ref": true
+    },
+    "original_tasks": "法律要素识别； 责任划分； 损害赔偿计算； 裁判归纳",
+    "display_tasks": "侵权法律推理（TLR）、责任认定与划分、损害赔偿计算、裁判归纳"
+  },
+  "LexRel": {
+    "history": {
+      "date": "2025-12-14",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2512.12643v1",
+      "venue": "ACL 2026",
+      "pub": "https://aclanthology.org/2026.acl-long.980/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "法律关系及主体、 客体、 权利义务抽取",
+    "display_tasks": "民事法律关系抽取、主体与客体识别、权利义务抽取"
+  },
+  "MSLR-Bench": {
+    "history": {
+      "date": "2025-11-11",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2511.07979v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "结构化信息抽取； 案件分析与裁判预测",
+    "display_tasks": "结构化信息抽取、案件事实分析与裁判预测"
+  },
+  "LexRubric": {
+    "history": {
+      "date": "2026-06-08",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2606.09389v1",
+      "venue": "EMNLP 2026",
+      "pub": "https://aclanthology.org/2026.emnlp-main.792/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "法律咨询； 司法考试",
+    "display_tasks": "法律咨询、司法考试"
+  },
+  "AR-Bench": {
+    "history": {
+      "date": "2026-01-30",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2601.22742v1",
+      "venue": "EMNLP 2026",
+      "pub": "https://aclanthology.org/2026.emnlp-main.1268/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "错误检测； 错误分类； 裁判纠正",
+    "display_tasks": "裁判错误检测、错误分类、错误纠正"
+  },
+  "FocalLaw": {
+    "history": {
+      "date": "2026-07",
+      "kind": "论文集出版月",
+      "url": "https://aclanthology.org/2026.acl-long.1410/",
+      "venue": "ACL 2026",
+      "pub": "https://aclanthology.org/2026.acl-long.1410/",
+      "note": "未查到更早的正式发布公告或 arXiv 首版。",
+      "other": [],
+      "ref": true
+    },
+    "original_tasks": "争议焦点识别； 裁判分析",
+    "display_tasks": "基于争议焦点的事实生成、裁判说理、裁判结果预测"
+  },
+  "LRI": {
+    "history": {
+      "date": "2025-05-20",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2505.14104v1",
+      "venue": "EMNLP 2026",
+      "pub": "https://aclanthology.org/2026.emnlp-main.963/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "类案归纳； 法律规则生成",
+    "display_tasks": "法律规则归纳（Legal Rule Induction）"
+  },
+  "CMML": {
+    "history": {
+      "date": "2026-10",
+      "kind": "论文集出版月",
+      "url": "https://aclanthology.org/2026.findings-emnlp.1086/",
+      "venue": "Findings of EMNLP 2026",
+      "pub": "https://aclanthology.org/2026.findings-emnlp.1086/",
+      "note": "未查到更早的正式发布公告或 arXiv 首版。",
+      "other": [],
+      "ref": true
+    },
+    "original_tasks": "多被告判决生成； 刑罚预测",
+    "display_tasks": "单被告与多被告案件的多属性裁判预测（LJP-x）"
+  },
+  "TW-LegalBench": {
+    "history": {
+      "date": "2026-06-17",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2606.18699v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "考试问答； 判决预测",
+    "display_tasks": "法律考试选择题与申论题、刑事裁判预测"
+  },
+  "IPBench": {
+    "history": {
+      "date": "2025-04-22",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2504.15524v1",
+      "venue": "Findings of ACL 2026",
+      "pub": "https://aclanthology.org/2026.findings-acl.1000/",
+      "note": "作者同日发布代码。正式发表时使用了新标题。",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "理解； 推理； 分类； 生成",
+    "display_tasks": "知识产权选择题、专利分类、文本生成等"
+  },
+  "SLARD": {
+    "history": {
+      "date": "2025-01",
+      "kind": "论文集出版月",
+      "url": "https://aclanthology.org/2025.coling-main.50/",
+      "venue": "COLING 2025",
+      "pub": "https://aclanthology.org/2025.coling-main.50/",
+      "note": "未查到更早的正式发布公告或 arXiv 首版。",
+      "other": [],
+      "ref": true
+    }
+  },
+  "ClaimGen-CN": {
+    "history": {
+      "date": "2025-08-24",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2508.17234v1",
+      "venue": "Findings of EMNLP 2025",
+      "pub": "https://aclanthology.org/2025.findings-emnlp.658/",
+      "note": "官方数据文件与论文首版在同一天上传。",
+      "other": [
+        [
+          "数据发布记录",
+          "https://huggingface.co/datasets/Josieeee/ClaimGen-CN/commits/main"
+        ]
+      ],
+      "ref": false
+    },
+    "original_tasks": "诉讼请求生成",
+    "display_tasks": "民事诉讼请求生成"
+  },
+  "LFPBench": {
+    "history": {
+      "date": "2024-09-11",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2409.07055v1",
+      "venue": "EMNLP 2025",
+      "pub": "https://aclanthology.org/2025.emnlp-main.322/",
+      "note": "按同一 arXiv 论文的初版计时。初版标题和后续数据集版本存在区别。",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "证据分析； 事实认定",
+    "display_tasks": "基于证据的法律事实预测（LFP）"
+  },
+  "LJPIV": {
+    "history": {
+      "date": "2024-12-19",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2412.14588v1",
+      "venue": "Findings of EMNLP 2025",
+      "pub": "https://aclanthology.org/2025.findings-emnlp.95/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "无罪判断； 裁判预测",
+    "display_tasks": "含无罪判决的裁判预测（LJPIV）"
+  },
+  "LawReasoningBenchmark": {
+    "history": {
+      "date": "2025-03-02",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2503.00841v1",
+      "venue": "Findings of ACL 2025",
+      "pub": "https://aclanthology.org/2025.findings-acl.887/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "证据组织； 树状推理",
+    "display_tasks": "待证事实分解、证据组织、法律推理树生成"
+  },
+  "LexNum": {
+    "history": {
+      "date": "2025-04-03",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2504.02590v1",
+      "venue": "Findings of EMNLP 2025",
+      "pub": "https://aclanthology.org/2025.findings-emnlp.84/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "法律数值计算",
+    "display_tasks": "经济补偿、交通事故赔偿、工伤赔偿计算"
+  },
+  "CaseGen": {
+    "history": {
+      "date": "2025-02-25",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2502.17943v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "多阶段文书生成",
+    "display_tasks": "辩护意见撰写、审理查明事实撰写、裁判说理、裁判结果生成"
+  },
+  "PatSnap Patent Bench": {
+    "history": {
+      "date": "2025-12",
+      "kind": "官方初版发布月",
+      "url": "https://github.com/patsnap/patent-bench/blob/main/CHANGELOG.md",
+      "venue": "",
+      "pub": "",
+      "note": "以首个公开子集 design-fto-bench 为准。2025 年 8 月的查新方法论文未作为整个套件的发布日期。",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "中英专利翻译； 专利检索",
+    "display_tasks": "中英专利翻译、专利查新检索、外观设计专利检索"
+  },
+  "MoZIP": {
+    "history": {
+      "date": "2024-02-26",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2402.16389v1",
+      "venue": "LREC-COLING 2024",
+      "pub": "https://aclanthology.org/2024.lrec-main.1018/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "选择题； 知识问答； 专利匹配",
+    "display_tasks": "知识产权选择题（IPQuiz）、知识问答（IPQA）、专利匹配（PatentMatch）"
+  },
+  "LawFactsQA-TW": {
+    "history": {
+      "date": "2024-10-15",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2410.11450v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    }
+  },
+  "LeCaRD": {
+    "history": {
+      "date": "2021-07-11",
+      "kind": "出版社在线出版日",
+      "url": "https://doi.org/10.1145/3404835.3463250",
+      "venue": "SIGIR 2021",
+      "pub": "https://doi.org/10.1145/3404835.3463250",
+      "note": "",
+      "other": [],
+      "ref": true
+    },
+    "original_tasks": "类案检索",
+    "display_tasks": "刑事类案检索"
+  },
+  "CAIL 系列": {
+    "history": {
+      "date": "2018",
+      "kind": "赛事启动年",
+      "url": "https://data.court.gov.cn/pages/laicIntroduce.html",
+      "venue": "",
+      "pub": "",
+      "note": "以赛事系列为单位，2018 年首届启动。各赛道单独发布，未用首篇论文日期代替开赛日期。",
+      "other": [
+        [
+          "arXiv v1 提交 2018-07-04",
+          "https://arxiv.org/abs/1807.02478v1"
+        ]
+      ],
+      "ref": false
+    },
+    "original_tasks": "判决预测； 阅读理解； 法律计算； 主观题",
+    "display_tasks": "裁判预测、法律阅读理解、法律计算、法律主观题等"
+  },
+  "DISC-LawLLM": {
+    "history": {
+      "date": "2023-09-20",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2309.11325v1",
+      "venue": "",
+      "pub": "",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "指令微调； 法律问答； 知识增强； 配套法律评测",
+    "display_tasks": "DISC-Law-SFT 法律指令与问答数据（Pair、Triplet）"
+  },
+  "LAW-GPT": {
+    "history": {
+      "date": "2023-05-04",
+      "kind": "作者版本记录",
+      "url": "https://github.com/LiuHC0428/LAW-GPT#readme",
+      "venue": "",
+      "pub": "",
+      "note": "README 标注 v1.1-alpha。4 月已有 1.0-alpha 介绍，具体首次对外开放日未证实。",
+      "other": [
+        [
+          "2023-04-09 项目介绍",
+          "https://github.com/LiuHC0428/LAW-GPT/commit/2f83e9793e4d3942817cbcb0131cfbdf8f4033be"
+        ]
+      ],
+      "ref": true
+    },
+    "original_tasks": "法律问答训练； 法条支撑回答； 检索增强",
+    "display_tasks": "法律问答、附法律依据的问答数据"
+  },
+  "LawInstruct": {
+    "history": {
+      "date": "2024-04-02",
+      "kind": "arXiv v1 提交",
+      "url": "https://arxiv.org/abs/2404.02127v1",
+      "venue": "Findings of NAACL 2025",
+      "pub": "https://aclanthology.org/2025.findings-naacl.7/",
+      "note": "",
+      "other": [],
+      "ref": false
+    },
+    "original_tasks": "多语言法律指令数据构建； 问答、 分类、 摘要等任务转换",
+    "display_tasks": "多语言法律指令数据，涵盖问答、分类、摘要等任务"
+  },
+  "MoZi IP Instructions": {
+    "history": {
+      "date": "2023-06-06",
+      "kind": "官方数据上传",
+      "url": "https://huggingface.co/datasets/BNNT/mozi_IP_instructions/commit/bd44559f563fc7b43e2cf869b71f3162a47c08b5",
+      "venue": "",
+      "pub": "",
+      "note": "首批 4 个文件，晚于该日新增的文件不回溯计入。上传日不证明当时的访问权限。",
+      "other": [],
+      "ref": true
+    },
+    "original_tasks": "指令微调； 多轮对话",
+    "display_tasks": "知识产权指令微调数据、多轮对话"
+  },
+  "Lawyer LLaMA": {
+    "history": {
+      "date": "2023-04-13",
+      "kind": "作者宣布开放指令数据",
+      "url": "https://github.com/AndrewZhe/lawyer-llama#readme",
+      "venue": "",
+      "pub": "",
+      "note": "法考和咨询指令早于技术报告。后续的 v2 数据另行发布。",
+      "other": [
+        [
+          "arXiv v1 提交 2023-05-24",
+          "https://arxiv.org/abs/2305.15062v1"
+        ]
+      ],
+      "ref": false
+    },
+    "original_tasks": "法考指令； 多轮咨询",
+    "display_tasks": "法考问答、法律咨询、附法条依据的多轮咨询"
+  },
+  "Laws": {
+    "history": {
+      "date": "2022-12-02",
+      "kind": "GitHub v1.0.0 发布",
+      "url": "https://github.com/LawRefBook/Laws/releases/tag/v1.0.0",
+      "venue": "",
+      "pub": "",
+      "note": "2022 年 3 月已有提交。以可核实的正式版本为准，不能排除更早开放。",
+      "other": [
+        [
+          "2022-03-21 早期提交",
+          "https://github.com/LawRefBook/Laws/commit/3305c96becda40d0253cc6b9facb33573bddcc56"
+        ]
+      ],
+      "ref": true
+    },
+    "original_tasks": "法律法规、 部门规章、 司法解释、 案例及章节处理",
+    "display_tasks": "法律法规、部门规章、司法解释、案例、法条分章处理脚本"
+  },
+  "Legal-Skills-Chinese": {
+    "history": {
+      "date": "2026-06-07",
+      "kind": "GitHub v1.0.0 发布",
+      "url": "https://github.com/THUYRan/Legal-Skills-Chinese/releases/tag/v1.0.0",
+      "venue": "",
+      "pub": "",
+      "note": "此前已有项目提交，无法从提交时间判定当时的可见性。",
+      "other": [
+        [
+          "2026-05-19 早期提交",
+          "https://github.com/THUYRan/Legal-Skills-Chinese/commit/017c18981e913426f47b0c71c441287a0e24987d"
+        ]
+      ],
+      "ref": true
+    },
+    "original_tasks": "法律检索、 事实处理、 解释、 推理、 论证、 风险评估及文书管理",
+    "display_tasks": "法律检索、事实处理、法律解释、推理与论证、风险评估、文书管理等技能"
+  },
+  "香港法例目录": {
+    "history": {
+      "date": "",
+      "kind": "政府数据目录元数据",
+      "url": "https://data.gov.hk/en-data/api/3/action/package_show?id=hk-doj-hkel-list-of-legislation-current",
+      "venue": "",
+      "pub": "",
+      "status": "持续更新",
+      "note": "香港律政司公布的更新频率为每周一次。2024-04-30 是政府数据目录的记录创建日期，无法据此确定首发年份。",
+      "other": [
+        [
+          "现行法例更新频率",
+          "https://data.gov.hk/en-data/dataset/hk-doj-hkel-list-of-legislation-current"
+        ],
+        [
+          "过往法例更新频率",
+          "https://data.gov.hk/en-data/dataset/hk-doj-hkel-list-of-legislation-past"
+        ],
+        [
+          "过往版本元数据",
+          "https://data.gov.hk/en-data/api/3/action/package_show?id=hk-doj-hkel-list-of-legislation-past"
+        ]
+      ],
+      "ref": false
+    },
+    "original_tasks": "现行及历史法例清单，按版本核对法例信息",
+    "display_tasks": "香港现行及过往版本法例清单（繁体中文、英文）"
+  }
+}
