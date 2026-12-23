@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Legal AI Data | 法律 AI 资源库</title>
+<meta name="description" content="Legal AI Data 汇集中文、英文和多语言法律智能体评测、法律评测、训练数据与法律资源，提供任务说明、数据样例、公开时间和原始来源。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<nav>
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#154b76" stroke-width="2">
+<path d="M2 11L16 3 30 11H2M6 15v10m7-10v10m6-10v10m7-10v10M2 29h28"/>
+</svg>
+<strong>Legal AI Data</strong>
+<div class="space">
+</div>
+<a href="#about" id="intro">关于项目</a>
+<a href="https://github.com/mjyanna/legal-ai-data" target="_blank">GitHub ↗</a>
+</nav>
+<div class="cover">
+<section class="lead">
+<h1>Legal AI <mark>Data</mark>
+</h1>
+<h2>法律人工智能数据与评测资源库</h2>
+<p>这里收录了 52 个中文、英文和多语言法律 AI 项目。你可以按研究任务查找评测基准和训练语料，查看数据样例、评价方式及许可说明。</p>
+<a class="action" href="#catalog" id="all">浏览全部资源 <span>↓</span></a><a class="jump" href="#about" id="rules">如何区分两类评测？</a>
+</section>
+<section class="guide" aria-label="按研究用途浏览">
+</section>
+</div>
+</header>
+<main id="catalog">
+<div class="line">
+<div>
+<h2>资源目录</h2>
+<span>
+<span id=count style="display:inline">
+</span><button id=how>年份说明</button>
+</span>
+</div>
+<div class="filters">
+<div class="tools">
+<svg width="18" height="18" viewBox="0 0 24 24" stroke="#42616b" fill="none" stroke-width="2">
+<circle cx="10" cy="10" r="7"/>
+<path d="M15 15l6 6"/>
+</svg>
+<input type=search id=q aria-keyshortcuts="/" placeholder="搜索项目、任务或领域" aria-label="搜索项目">
+</div>
+<select id=lang aria-label="语言">
+<option value="">全部语言</option>
+<option>中文</option>
+<option>英文</option>
+<option>多语言</option>
+</select>
+<select id=yr aria-label="发布年份">
+<option value="">全部年份</option>
+</select>
+<select id=sortBy aria-label="排序方式">
+<option value="new">年份降序</option>
+<option value="old">年份升序</option>
+<option value="name">名称排序</option>
+<option value="add">最近收录</option>
+</select>
+</div>
+</div>
+<div id=tabs class=tabs>
+</div>
+<div id=note>
+</div>
+<div id=grid>
+</div>
+</main>
+<dialog id=panel>
+<div class=bar>
+<strong>Legal AI Data</strong>
+<button aria-label="关闭" onclick="panel.close()">×</button>
+</div>
+<article id=detail>
+</article>
+</dialog>
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
