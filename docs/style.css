@@ -291,3 +291,56 @@ h1,h2,h3,.guide strong,nav strong{font-family:Georgia,"Noto Serif SC","Songti SC
   .picker summary{padding:0;gap:6px;font-size:13px}
   #yr+.picker>div{width:min(202px,85vw)}
 }
+
+#radar{margin-left:16px;color:#075897;font-size:13px}
+#radar:not([hidden]){display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+#radar:hover{text-decoration:underline}
+#radar i{display:inline-block;position:relative;width:21px;aspect-ratio:1;border:1px solid #4385bd;border-radius:50%;background:radial-gradient(circle,#075897 8%,transparent 10% 32%,#98bfde 34% 38%,transparent 40%),#edf7ff}
+#radar i:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 45deg,transparent 72%,#038dec90 99%,#075897 100%)}
+#radar i:after{content:"";position:absolute;width:18%;aspect-ratio:1;top:20%;right:17%;border-radius:50%;background:#f5a623}
+@media(prefers-reduced-motion:no-preference){
+  #radar:is(:hover,:focus-visible) i:before{animation:sweep 1.6s linear infinite}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+}
+.radar-item{padding:15px 0;border-top:1px solid var(--line)}
+.radar-item p{margin:5px 0;color:#435970}
+.scope{
+  margin:20px 0;display:flex;align-items:center;gap:8%;padding:32px 6%;
+  background:radial-gradient(circle at 28% 50%,#0b4561,transparent 59%),#071e38;
+  border-radius:16px;color:#eefbff;
+}
+.dial{
+  width:46%;aspect-ratio:1;position:relative;flex:none;border-radius:50%;
+  border:1px solid #58cfec99;box-shadow:0 0 0 7px #60bde70d,0 0 0 8px #65b7da45,inset 0 0 40px #00c7ff22;
+  background:radial-gradient(circle closest-side,#fff 2%,#35d8fc 3%,transparent 7%,transparent 32%,#67dcff55 33%,transparent 34%,transparent 65%,#67dcff55 66%,transparent 67%),
+    repeating-conic-gradient(#8eeaff44 0 .55deg,transparent .55deg 45deg);
+}
+.dial:before{content:"";position:absolute;inset:-6px;border-radius:50%;background:repeating-conic-gradient(#82dafcaa 0 1deg,transparent 1deg 6deg);mask:radial-gradient(closest-side,transparent 96%,black 97%)}
+.beam{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 55deg,transparent 74%,#39daf52b 88%,#57f6e6aa 99%,#bbfff6 99.7%,transparent);opacity:.24}
+.scanning .beam{opacity:1}
+.readout{min-width:0;flex:1}
+.readout small{font:12px monospace;letter-spacing:1px;color:#8ad9f7}
+.readout [role=status]{font-size:clamp(19px,3vw,27px);margin:10px 0 17px;font-weight:600}
+.channels{font:14px/2 system-ui;color:#c8def0}
+.channels span{display:block}
+.channels span:before,.blip:before{content:"";display:inline-block;border-radius:50%;background:#ffbe50;width:7px;height:7px;margin-right:10px;box-shadow:0 0 10px #ffa82b}
+.channels .done:before{background:#5df6d3;box-shadow:0 0 10px #45eac5}
+.channels .partial:before{background:#ff886e;box-shadow:none}
+.blip{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%}
+.blip:before{margin:0;display:block;margin:auto;box-shadow:0 0 0 5px #ffb43030,0 0 14px #ffb430}
+.blip:is(:hover,:focus-visible){outline:1px solid #ffbc52}
+.point-hint{margin-top:14px;font-size:12px;line-height:1.6;color:#b1d4ed;min-height:3.2em}
+.radar-item a:focus{outline:2px solid #f5a623;outline-offset:3px}
+.radar-item a{scroll-margin-top:95px}
+@media(prefers-reduced-motion:no-preference){
+  .scanning .beam{animation:sweep 2s linear infinite}
+  .scanning .dial:after{content:"";position:absolute;inset:0;border:2px solid #60ffeb;border-radius:50%;animation:echo 2s ease-out infinite}
+  @keyframes echo{from{transform:scale(.06);opacity:.9}to{transform:scale(1);opacity:0}}
+}
+@media(max-width:520px){
+ .scope{flex-direction:column;gap:26px;text-align:center;padding:32px 14px 22px}
+ .dial{width:min(74%,226px)}
+ .channels{display:flex;justify-content:center;gap:24px}
+ .readout [role=status]{margin:6px 0}
+ .point-hint{min-height:0;margin-top:8px}
+}

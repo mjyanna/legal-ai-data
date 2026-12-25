@@ -126,3 +126,120 @@ function showItem(i){let d=data[i].map((s,j)=>j<8?escapeText(s):s);openPanel('<h
 intro.onclick=e=>{e.preventDefault();openPanel('<h2>关于 Legal AI Data</h2><p>收录法律智能体评测、一般法律评测、模型训练数据和法律研究资源。点击项目可查阅数据格式、评价方式和上游链接。</p><h3>知识产权与许可</h3><p>本站原创文档与整理内容采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。第三方论文、数据集及代码等内容的知识产权归各自权利人所有，使用时请遵循原项目的许可与权利声明。</p><a href="https://github.com/mjyanna/legal-ai-data">项目仓库 ↗</a>')};
 panel.onclick=e=>{if(e.clientX<panel.getBoundingClientRect().left)panel.close()};
 q.oninput=lang.onchange=yr.onchange=sortBy.onchange=render;document.onkeydown=e=>{if(e.key=='/'&&!panel.open&&document.activeElement!=q){e.preventDefault();q.focus()}};render()
+
+// The public search is separate from the private, editorial review.
+const radarButton = document.getElementById('radar');
+radarButton.hidden = false;
+radarButton.onclick = async () => {
+  const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0,10);
+  const queries = ['"Chinese legal" arxiv in:readme', '法律 论文 in:readme',
+    '法律 评测 in:name,description,readme', '"Chinese legal" benchmark in:name,description,readme',
+    '法律 in:name,description', '"Chinese legal" in:name,description'].map(term =>
+    encodeURIComponent(term+' created:>='+since+' fork:false archived:false'));
+  const heading = '<h2>项目雷达</h2>';
+  openPanel(heading+`<section class="scope scanning">
+    <div class="dial"><div class="beam"></div></div>
+    <div class="readout"><small>GITHUB　/　30 DAYS</small>
+      <div role="status">正在扫描</div>
+      <div class="channels"><span>论文线索</span><span>仓库信息</span></div>
+    </div>
+  </section><div class="radar-results"></div>`);
+  const loading = detail.querySelector('.scope');
+  const channels = loading.querySelectorAll('.channels span');
+  const status = loading.querySelector('[role=status]');
+  const hits = new Map();
+  const known = new Set(projects.flatMap(p => p.links.map(([url]) =>
+    url.toLowerCase().match(/^https?:\/\/github\.com\/([^/]+\/[^/#?]+)/)?.[1])));
+  known.add('mjyanna/legal-ai-data');
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  panel.addEventListener('close', cancel, {once:true});
+  const timer = setTimeout(cancel, 15000);
+  const results = await Promise.allSettled(queries.map(async (query,index) => {
+    const response = await fetch('https://api.github.com/search/repositories?q='+query+'&sort=stars&per_page=100',
+      {signal:controller.signal});
+    if (!response.ok) throw Error(response.status);
+    const result = await response.json();
+    for (const repo of result.items) {
+      if (known.has(repo.full_name.toLowerCase())) continue;
+      const text = repo.full_name+' '+(repo.description || '');
+      if (!/法[律学]|司法|法条|裁判|合同|诉讼|legal|lawbench|juris/i.test(text)) continue;
+      repo.benchmark = /评测|测试集|基准|bench|(?<!retri)eval(?:uation)?\b|test set/i.test(text);
+      if (!repo.benchmark && !/智能体|模型|数据集|技能|语料|检索|agent|bench|dataset|skill|llm|rag\b|ai\b/i.test(text)) continue;
+      if (/awesome|paper[-_ ]?list|论文合集|复现|练习|课程作业/i.test(text)) continue;
+      hits.set(repo.id,repo);
+    }
+    return result.incomplete_results;
+  }));
+  if (!loading.isConnected || !panel.open) {
+    clearTimeout(timer);
+    panel.removeEventListener('close', cancel);
+    return;
+  }
+  const partial = r => r.status==='rejected' || r.value;
+  const queryError = results.some(partial);
+  channels[0].classList.add(results.slice(0,2).some(partial) ? 'partial' : 'done');
+  status.textContent = '正在核对论文链接';
+  // A README link is a lead, not proof of authorship or peer review.
+  const paperPattern = /https?:\/\/(?:arxiv\.org\/(?:abs|pdf)\/\d{4}\.\d{4,5}|aclanthology\.org\/[\w.-]+[\w-]|openreview\.net\/(?:forum|pdf)\?id=[\w-]+|doi\.org\/10\.\d{4,9}\/[\w./-]+)/i;
+  const repos = [...hits.values()];
+  for (const repo of repos) {
+    repo.paper = paperPattern.exec([repo.homepage,repo.description].join(' '))?.[0];
+    repo.organization = repo.owner?.type === 'Organization';
+  }
+  const shortlist = repos.filter(r=>!r.paper).sort((a,b)=>
+    Number(b.benchmark)-Number(a.benchmark) ||
+    b.stargazers_count-a.stargazers_count).slice(0,12);
+  const checks = await Promise.allSettled(shortlist.map(async repo=>{
+    const response = await fetch('https://raw.githubusercontent.com/'+repo.full_name+'/HEAD/README.md',
+      {signal:controller.signal,credentials:'omit'});
+    if (response.status===404) return;
+    if (!response.ok) throw Error(response.status);
+    const intro = (await response.text()).split(/^##?\s+(?:References|参考文献|Related Work)/im)[0].slice(0,4000);
+    repo.paper = paperPattern.exec(intro)?.[0];
+  }));
+  clearTimeout(timer);
+  panel.removeEventListener('close', cancel);
+  if (!loading.isConnected || !panel.open) return;
+  loading.classList.remove('scanning');
+  const incomplete = queryError || checks.some(r=>r.status==='rejected');
+  channels[1].classList.add(incomplete ? 'partial' : 'done');
+  const byPriority = (a,b)=>Number(b.benchmark)-Number(a.benchmark) || b.created_at.localeCompare(a.created_at);
+  const papers = repos.filter(r=>r.paper).sort(byPriority);
+  const others = repos.filter(repo => {
+    const intro = repo.full_name+' '+(repo.description || '').slice(0,100);
+    return !repo.paper && repo.organization &&
+      /法[律学]|司法|法条|裁判|合同|诉讼|legal|lawbench|juris/i.test(intro) &&
+      /评测|基准|测试集|数据集|技能|语料|检索|bench|(?<!retri)eval\b|dataset|skill|corpus|retrieval/i.test(intro) &&
+      !/个人自用|个人的使用|仅供学习|计划推出|personal use/i.test(intro);
+  }).sort(byPriority).slice(0,3);
+  const items = papers.concat(others).sort((a,b)=>Number(b.benchmark)-Number(a.benchmark));
+  status.textContent = incomplete ? '检索未完成' : items.length+' 个候选仓库';
+  const output = detail.querySelector('.radar-results');
+  output.innerHTML = (incomplete ? '<p>部分查询未完成，可能遇到网络问题或 GitHub 访问限制。请稍后重试。</p>' : '')+
+    '<p>优先展示评测基准候选。近 30 天新建的仓库中，找到 '+papers.length+' 条论文线索、'+others.length+' 个组织账号备选。论文链接取自项目主页、简介或部分 README，是否为配套论文仍需核实。</p>'+
+    items.map(repo=>'<div class="radar-item"><a target="_blank" rel="noopener" href="https://github.com/'+encodeURI(repo.full_name)+'">'+
+      escapeText(repo.full_name)+'</a><p>'+escapeText(repo.description || '')+'</p><small>'+
+      (repo.benchmark ? '评测候选　' : '')+(repo.paper ? '<a target="_blank" rel="noopener" href="'+repo.paper+'">论文线索 ↗</a>' : '组织账号 · 未找到论文链接')+
+      '　'+escapeText(repo.created_at.slice(0,10))+'　★ '+repo.stargazers_count+'</small></div>').join('');
+  // Show the highest-priority results clockwise, in the same order as the list.
+  const points = items.slice(0,8);
+  if (points.length) {
+    const hint = document.createElement('div');
+    hint.className = 'point-hint';
+    hint.textContent = '点击光点定位前 '+points.length+' 个项目';
+    loading.querySelector('.readout').append(hint);
+    points.forEach((repo,i) => {
+      const dot = document.createElement('button');
+      const angle = 2*Math.PI*i/points.length - 1;
+      const radius = i%2 ? 24 : 38;
+      dot.className = 'blip';
+      dot.style.left = 50+radius*Math.cos(angle)+'%';
+      dot.style.top = 50+radius*Math.sin(angle)+'%';
+      dot.setAttribute('aria-label', repo.full_name);
+      dot.onfocus = dot.onmouseenter = () => {hint.textContent=repo.full_name};
+      dot.onclick = () => output.querySelectorAll('.radar-item > a')[i].focus();
+      loading.querySelector('.dial').append(dot);
+    });
+  }
+};

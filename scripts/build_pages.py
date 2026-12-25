@@ -112,9 +112,9 @@ def build(markdown, metadata, added):
 
 
 SITE = "https://mjyanna.github.io/legal-ai-data/"
-TITLE = "Legal AI Data | 法律 AI 数据集与评测基准 · Legal AI Datasets & Benchmarks"
-DESCRIPTION = ("按任务、语言和年份查找法律智能体评测、法律推理与检索基准、训练数据和法律资源。"
-               "查看中文、英文及多语言项目的数据样例、论文、代码与许可。")
+TITLE = "legal-ai-data: Legal AI Benchmarks and Datasets"
+DESCRIPTION = ("Find legal AI benchmarks and datasets for agents, reasoning, and retrieval. "
+               "按任务、语言和年份查找法律智能体评测、法律推理与检索基准、训练数据和法律资源，查看论文、数据样例和评价方式。")
 LABELS = ["智能体评测", "法律评测", "训练数据", "资源与技能"]
 
 
@@ -128,7 +128,7 @@ def seo_tags(projects):
         items.append(item)
     schema = {
         "@context": "https://schema.org", "@type": "CollectionPage",
-        "url": SITE, "name": TITLE, "inLanguage": "zh-CN",
+        "url": SITE, "name": "Legal AI Data", "alternateName": "legal-ai-data", "inLanguage": "zh-CN",
         "description": DESCRIPTION, "image": SITE + "share.png",
         "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
                        "itemListElement": items},

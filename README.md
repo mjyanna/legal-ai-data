@@ -2,11 +2,11 @@
   <a href="https://mjyanna.github.io/legal-ai-data/"><img src="assets/readme/hero.svg" width="100%" alt="Legal AI Data — open-source legal AI training data, evaluation datasets and benchmarks"></a>
 </p>
 
-开源法律 AI 数据集与评测基准的整理，包括每个资源的数据结构、任务类型、评价方式和原始链接，另附相关法律资源与工具。
+**legal-ai-data** 整理中文、英文和多语言法律 AI 评测基准、训练数据与法律资源。每个项目列出任务、数据格式、评价方式和原始来源，方便查找数据和复现实验。
 
-[在线浏览 Legal AI Data 资源目录](https://mjyanna.github.io/legal-ai-data/)
+Legal AI Data is a curated collection of legal AI benchmarks and datasets for agent evaluation, legal reasoning, retrieval, and model training.
 
-本项目持续更新。如果你正在开始一项研究、想复现某个工作，或只是想看看这个领域有哪些数据，希望这里能帮你省些时间。欢迎提 Issue 补充资源！
+[在线浏览资源目录](https://mjyanna.github.io/legal-ai-data/)，可按语言和年份筛选，或搜索任务名称。欢迎通过 Issue 推荐新项目。
 
 <a id="table-of-contents"></a>
 
